@@ -1,0 +1,67 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;700&display=swap');
+
+:root {
+  --background-color: #f7f2e2;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Noto Sans', sans-serif;
+  background: var(--background-color);
+}
+
+.site-wrapper {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.flex {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.flex-row {
+  flex-direction: row;
+}
+
+.container {
+  margin: auto;
+}
+
+.text-center {
+  text-align: center;
+}
+
+.big-text {
+  font-size: 3em;
+}
+
+#main-body {
+  padding: 2rem 0;
+}
+
+#main-body p {
+  margin-top: 2rem;
+}
+
+#cube-shadow {
+  fill: rgba(0, 0, 0, 0.3);
+}
+
+.footer {
+  padding: 1.5rem;
+  width: 100%;
+  position: absolute;
+  bottom: 0;
+  font-size: 14px;
+  text-align: end;
+  color: #534941;
+  background: rgba(160, 175, 24, 0.25);
+}
