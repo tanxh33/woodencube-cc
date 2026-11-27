@@ -1,0 +1,156 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getSheets, type Sheet } from '../lib/sheets';
+
+const pageTitle: string = 'Sheets';
+
+const sheets: Sheet[] = await getSheets(Astro.url);
+const sortedSheets = [...sheets].sort((a, b) => a.title.localeCompare(b.title));
+const japaneseSheets = sortedSheets.filter(
+  (sheet) => sheet.category === 'japanese',
+);
+const gameSheets = sortedSheets.filter((sheet) => sheet.category === 'game');
+---
+
+<style>
+  table {
+    border-collapse: collapse;
+    width: 100%;
+  }
+
+  th,
+  td {
+    padding: 8px;
+  }
+
+  th {
+    border-top: 2px solid #451722;
+    border-right: 2px dashed #f0dfdf;
+    background-color: #451722;
+    color: #f3b6b6;
+    font-weight: bold;
+    text-align: left;
+  }
+
+  th:first-child {
+    border-left: 2px solid #451722;
+  }
+  th:last-child {
+    border-right: 2px solid #451722;
+  }
+
+  tr:nth-child(even) {
+    background-color: #e9cccc;
+  }
+  tr:nth-child(odd) {
+    background-color: #f0dfdf;
+  }
+
+  td {
+    border: 2px dashed #451722;
+    border-top: none;
+  }
+  td:nth-child(1) {
+    width: 300px;
+  }
+  td:nth-child(2) {
+    width: 150px;
+  }
+  td:nth-child(3) {
+    width: 150px;
+  }
+  td:nth-child(4) {
+    width: 250px;
+  }
+  td:nth-child(5) {
+    width: 150px;
+  }
+</style>
+
+<BaseLayout pageTitle={pageTitle}>
+  <p>It's sheet music.</p>
+
+  <!-- TODO: Filter, Sort -->
+  <!-- TODO: Add other categories -->
+  <!-- TODO: GET from CDN -->
+
+  <h2>Video Game</h2>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Title</th>
+        <th>Artist</th>
+        <th>Instrument</th>
+        <th>Tags</th>
+        <th>Date Created</th>
+      </tr>
+    </thead>
+    <tbody>
+      {gameSheets.map((sheet) => (
+        <tr>
+          <td>
+            <a href={sheet.pdfUrl} target="_blank" rel="noopener noreferrer">
+              {sheet.title}
+            </a>
+          </td>
+          <td>
+            {sheet.artist}
+            {sheet.artistOther && (
+              <>
+                <br />
+                <span class="lang-cjk">{sheet.artistOther}</span>
+              </>
+            )}
+          </td>
+          <td>{sheet.instrument}</td>
+          <td>{sheet.tags.join(', ')}</td>
+          <td>{sheet.dateCreated}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+
+  <h2 style="margin-top: 40px">Japanese</h2>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Title</th>
+        <th>Artist</th>
+        <th>Instrument</th>
+        <th>Tags</th>
+        <th>Date Created</th>
+      </tr>
+    </thead>
+    <tbody>
+      {japaneseSheets.map((sheet) => (
+        <tr>
+          <td>
+            <a href={sheet.pdfUrl} target="_blank" rel="noopener noreferrer">
+              {sheet.title}
+            </a>
+            {sheet.titleOther && (
+              <>
+                <br />
+                <span class="lang-cjk">{sheet.titleOther}</span>
+              </>
+            )}
+          </td>
+          <td>
+            {sheet.artist}{' '}
+            {sheet.artistOther && (
+              <>
+                <br />
+                <span class="lang-cjk">{sheet.artistOther}</span>
+              </>
+            )}
+          </td>
+          <td>{sheet.instrument}</td>
+          <td>{sheet.tags.join(', ')}</td>
+          <td>{sheet.dateCreated}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</BaseLayout>

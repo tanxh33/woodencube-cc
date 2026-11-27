@@ -1,0 +1,23 @@
+---
+import { Image } from 'astro:assets';
+import logoImage from '../assets/icons/woodocube-logo.svg';
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<style>
+  .container-404 {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    min-height: 50vh;
+  }
+</style>
+
+<BaseLayout>
+  <div class="container-404">
+    <Image src={logoImage} alt="Logo" width={200} height={200} />
+    <h1>404: Page not found</h1>
+  </div>
+</BaseLayout>
