@@ -4,9 +4,10 @@ import logoImage from '../assets/icons/woodocube-logo.svg';
 import Navigation from '../components/Navigation.astro';
 import '../styles/global.css';
 
-const pageTitle: string = Astro.props.pageTitle
-  ? Astro.props.pageTitle + ' | wooden cube'
-  : 'wooden cube';
+let pageTitle: string = "wooden cube";
+if (Astro.props.pageTitle) {
+  pageTitle = Astro.props.pageTitle === 'wooden cube' ? Astro.props.pageTitle : Astro.props.pageTitle + ' | wooden cube';
+}
 const heading = Astro.props.pageTitle;
 ---
 
