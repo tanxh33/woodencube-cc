@@ -4,16 +4,21 @@ import logoImage from '../assets/icons/woodocube-logo.svg';
 import Navigation from '../components/Navigation.astro';
 import '../styles/global.css';
 
-let pageTitle: string = "wooden cube";
+let pageTitle: string = 'wooden cube';
 if (Astro.props.pageTitle) {
-  pageTitle = Astro.props.pageTitle === 'wooden cube' ? Astro.props.pageTitle : Astro.props.pageTitle + ' | wooden cube';
+  pageTitle =
+    Astro.props.pageTitle === 'wooden cube'
+      ? Astro.props.pageTitle
+      : Astro.props.pageTitle + ' | wooden cube';
 }
 const heading = Astro.props.pageTitle;
 ---
 
 <style>
-  main > div {
-    margin-bottom: 40px;
+  .main-heading {
+    display: flex;
+    align-items: center;
+    gap: 10px;
   }
 </style>
 
@@ -41,7 +46,7 @@ const heading = Astro.props.pageTitle;
 
     <main>
       {heading && (
-        <div style="display: flex; align-items: center; gap: 10px">
+        <div class="main-heading mb-lg">
           <h1>{heading}</h1>
           <Image src={logoImage} alt="Logo" width={50} height={50} />
         </div>

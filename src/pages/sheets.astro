@@ -15,10 +15,10 @@ const gameSheets = sortedSheets.filter((sheet) => sheet.category === 'game');
 
 <style>
   .search-container {
-    margin-bottom: 20px;
     display: flex;
-    align-items: center;
-    gap: 10px;
+    flex-direction: column;
+    align-items: start;
+    gap: 5px;
   }
   .search-container label {
     font-weight: bold;
@@ -32,23 +32,26 @@ const gameSheets = sortedSheets.filter((sheet) => sheet.category === 'game');
 </style>
 
 <BaseLayout pageTitle={pageTitle}>
-  <p>It's sheet music.</p>
+  <p class="mb-md">It's sheet music.</p>
 
   <!-- TODO: Sort -->
   <!-- TODO: Mobile -->
   <!-- TODO: Add other categories -->
   <!-- TODO: GET from CDN -->
 
-  <div class="search-container">
+  <div class="search-container mb-md">
     <label for="search">Search</label>
     <input id="search" type="text" autocomplete="off" />
   </div>
 
-  <h2>Video Game</h2>
-  <SheetTable id="game" sheets={gameSheets} />
+  <SheetTable
+    class="mb-lg"
+    id="game"
+    caption="Video Game"
+    sheets={gameSheets}
+  />
 
-  <h2 style="margin-top: 40px">Japanese</h2>
-  <SheetTable id="japanese" sheets={japaneseSheets} />
+  <SheetTable id="japanese" caption="Japanese" sheets={japaneseSheets} />
 
   <script define:vars={{ gameSheets, japaneseSheets }}>
     const searchInput = document.getElementById('search');
