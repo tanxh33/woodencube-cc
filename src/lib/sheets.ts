@@ -1,6 +1,7 @@
 export type SheetCategory = 'japanese' | 'game' | 'other';
 
 export type Sheet = {
+  id: string;
   title: string;
   titleOther: string;
   artist: string;

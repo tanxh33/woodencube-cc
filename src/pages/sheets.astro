@@ -1,10 +1,11 @@
 ---
+import SheetTable from '../components/SheetTable.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { getSheets, type Sheet } from '../lib/sheets';
 
 const pageTitle: string = 'Sheets';
 
-const sheets: Sheet[] = await getSheets(Astro.url);
+const sheets: Sheet[] = await getSheets();
 const sortedSheets = [...sheets].sort((a, b) => a.title.localeCompare(b.title));
 const japaneseSheets = sortedSheets.filter(
   (sheet) => sheet.category === 'japanese',
@@ -13,144 +14,87 @@ const gameSheets = sortedSheets.filter((sheet) => sheet.category === 'game');
 ---
 
 <style>
-  table {
-    border-collapse: collapse;
-    width: 100%;
+  .search-container {
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
   }
-
-  th,
-  td {
-    padding: 8px;
-  }
-
-  th {
-    border-top: 2px solid #451722;
-    border-right: 2px dashed #f0dfdf;
-    background-color: #451722;
-    color: #f3b6b6;
+  .search-container label {
     font-weight: bold;
-    text-align: left;
   }
-
-  th:first-child {
-    border-left: 2px solid #451722;
-  }
-  th:last-child {
-    border-right: 2px solid #451722;
-  }
-
-  tr:nth-child(even) {
-    background-color: #e9cccc;
-  }
-  tr:nth-child(odd) {
-    background-color: #f0dfdf;
-  }
-
-  td {
-    border: 2px dashed #451722;
-    border-top: none;
-  }
-  td:nth-child(1) {
-    width: 300px;
-  }
-  td:nth-child(2) {
-    width: 150px;
-  }
-  td:nth-child(3) {
-    width: 150px;
-  }
-  td:nth-child(4) {
-    width: 250px;
-  }
-  td:nth-child(5) {
-    width: 150px;
+  .search-container input {
+    font-family: inherit;
+    min-width: 33ch;
+    padding: 5px;
+    border: 2px solid black;
   }
 </style>
 
 <BaseLayout pageTitle={pageTitle}>
   <p>It's sheet music.</p>
 
-  <!-- TODO: Filter, Sort -->
+  <!-- TODO: Sort -->
+  <!-- TODO: Mobile -->
   <!-- TODO: Add other categories -->
   <!-- TODO: GET from CDN -->
 
-  <h2>Video Game</h2>
+  <div class="search-container">
+    <label for="search">Search</label>
+    <input id="search" type="text" autocomplete="off" />
+  </div>
 
-  <table>
-    <thead>
-      <tr>
-        <th>Title</th>
-        <th>Artist</th>
-        <th>Instrument</th>
-        <th>Tags</th>
-        <th>Date Created</th>
-      </tr>
-    </thead>
-    <tbody>
-      {gameSheets.map((sheet) => (
-        <tr>
-          <td>
-            <a href={sheet.pdfUrl} target="_blank" rel="noopener noreferrer">
-              {sheet.title}
-            </a>
-          </td>
-          <td>
-            {sheet.artist}
-            {sheet.artistOther && (
-              <>
-                <br />
-                <span class="lang-cjk">{sheet.artistOther}</span>
-              </>
-            )}
-          </td>
-          <td>{sheet.instrument}</td>
-          <td>{sheet.tags.join(', ')}</td>
-          <td>{sheet.dateCreated}</td>
-        </tr>
-      ))}
-    </tbody>
-  </table>
+  <h2>Video Game</h2>
+  <SheetTable id="game" sheets={gameSheets} />
 
   <h2 style="margin-top: 40px">Japanese</h2>
+  <SheetTable id="japanese" sheets={japaneseSheets} />
 
-  <table>
-    <thead>
-      <tr>
-        <th>Title</th>
-        <th>Artist</th>
-        <th>Instrument</th>
-        <th>Tags</th>
-        <th>Date Created</th>
-      </tr>
-    </thead>
-    <tbody>
-      {japaneseSheets.map((sheet) => (
-        <tr>
-          <td>
-            <a href={sheet.pdfUrl} target="_blank" rel="noopener noreferrer">
-              {sheet.title}
-            </a>
-            {sheet.titleOther && (
-              <>
-                <br />
-                <span class="lang-cjk">{sheet.titleOther}</span>
-              </>
-            )}
-          </td>
-          <td>
-            {sheet.artist}{' '}
-            {sheet.artistOther && (
-              <>
-                <br />
-                <span class="lang-cjk">{sheet.artistOther}</span>
-              </>
-            )}
-          </td>
-          <td>{sheet.instrument}</td>
-          <td>{sheet.tags.join(', ')}</td>
-          <td>{sheet.dateCreated}</td>
-        </tr>
-      ))}
-    </tbody>
-  </table>
+  <script define:vars={{ gameSheets, japaneseSheets }}>
+    const searchInput = document.getElementById('search');
+    searchInput.addEventListener('input', (event) => {
+      onSearchInput(event.target.value);
+    });
+
+    function onSearchInput(value) {
+      const val = value.toLocaleLowerCase();
+
+      filterRows(val, gameSheets, 'game');
+      filterRows(val, japaneseSheets, 'japanese');
+    }
+
+    function filterRows(val, sheets, tableId) {
+      let hasResults = false;
+
+      sheets.forEach((sheet) => {
+        const row = document.querySelector(
+          `#${tableId} tr[data-id="${sheet.id}"]`,
+        );
+        if (row) {
+          const fields = [
+            sheet.title,
+            sheet.titleOther,
+            sheet.artist,
+            sheet.artistOther,
+            sheet.instrument,
+            sheet.tags.join(', '),
+            sheet.dateCreated,
+          ];
+          if (fields.some((field) => field.toLocaleLowerCase().includes(val))) {
+            row.classList.remove('hidden');
+            hasResults = true;
+          } else {
+            row.classList.add('hidden');
+          }
+        }
+      });
+
+      const noResultsRow = document.querySelector(`#${tableId} .no-results`);
+      if (!hasResults) {
+        noResultsRow.classList.remove('hidden');
+      } else {
+        noResultsRow.classList.add('hidden');
+      }
+    }
+  </script>
 </BaseLayout>

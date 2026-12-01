@@ -1,0 +1,126 @@
+---
+import type { Sheet } from '../lib/sheets';
+
+const { id, sheets } = Astro.props;
+---
+
+<style>
+  table {
+    border-collapse: collapse;
+    width: 100%;
+  }
+
+  th,
+  td {
+    padding: 8px;
+  }
+
+  th {
+    border-top: 2px solid #451722;
+    border-right: 2px dashed #f0dfdf;
+    background-color: #451722;
+    color: #f3b6b6;
+    font-weight: bold;
+    text-align: left;
+  }
+
+  th:first-child {
+    border-left: 2px solid #451722;
+  }
+  th:last-child {
+    border-right: 2px solid #451722;
+  }
+
+  tr:nth-child(even) {
+    background-color: #f0dfdf;
+  }
+  tr:nth-child(odd) {
+    background-color: #e9cccc;
+  }
+
+  td {
+    border: 2px dashed #451722;
+    border-top: none;
+  }
+  th:nth-child(1),
+  td:nth-child(1) {
+    width: 300px;
+  }
+  th:nth-child(2),
+  td:nth-child(2) {
+    width: 150px;
+  }
+  th:nth-child(3),
+  td:nth-child(3) {
+    width: 150px;
+  }
+  th:nth-child(4),
+  td:nth-child(4) {
+    width: 250px;
+  }
+  th:nth-child(5),
+  td:nth-child(5) {
+    width: 150px;
+  }
+
+  tr.no-results {
+    text-align: center;
+  }
+
+  tr {
+    transition:
+      border 0.3s,
+      opacity 0.3s ease;
+    transition-behavior: allow-discrete;
+    opacity: 1;
+
+    @starting-style {
+      opacity: 0;
+      border: none;
+    }
+  }
+
+  tr.hidden {
+    display: none;
+    opacity: 0;
+    border: none;
+  }
+</style>
+
+<table id={id}>
+  <thead>
+    <tr>
+      <th>Title</th>
+      <th>Artist</th>
+      <th>Instrument</th>
+      <th>Tags</th>
+      <th>Date Created</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr class="no-results hidden">
+      <td colspan="5">¯\_(ツ)_/¯</td>
+    </tr>
+    {sheets.map((sheet: Sheet) => (
+      <tr data-id={sheet.id}>
+        <td>
+          <a href={sheet.pdfUrl} target="_blank" rel="noopener noreferrer">
+            {sheet.title}
+          </a>
+        </td>
+        <td>
+          {sheet.artist}
+          {sheet.artistOther && (
+            <>
+              <br />
+              <span class="lang-cjk">{sheet.artistOther}</span>
+            </>
+          )}
+        </td>
+        <td>{sheet.instrument}</td>
+        <td>{sheet.tags.join(', ')}</td>
+        <td>{sheet.dateCreated}</td>
+      </tr>
+    ))}
+  </tbody>
+</table>
