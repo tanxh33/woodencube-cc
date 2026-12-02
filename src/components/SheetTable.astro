@@ -276,7 +276,7 @@ const { class: className, id, caption, sheets } = Astro.props;
 
     const tbody = table.tBodies[0];
     const rows = sortRows(
-      [...tbody.rows],
+      [...tbody.querySelectorAll('tr[data-id]')],
       th.cellIndex,
       th.dataset.type,
       newDir,

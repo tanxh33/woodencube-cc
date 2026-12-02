@@ -43,7 +43,7 @@
       "artist": "Koji Kondo",
       "artistOther": "近藤 浩治",
       "instrument": "Piano",
-      "tags": ["Zelda"],
+      "tags": ["Zelda", "BotW"],
       "dateCreated": "2026-04-15",
       "pdfUrl": "/sheets/Koji_Kondo_-_The_Legend_of_Zelda_Breath_of_the_Wild_Main_Theme-Piano.pdf",
       "category": "game"
@@ -71,6 +71,18 @@
       "dateCreated": "2026-06-05",
       "pdfUrl": "/sheets/Kohei_Tanaka_-_One_Piece_Main_Theme-Drums.pdf",
       "category": "japanese"
+    },
+    {
+      "id": "0007",
+      "title": "Pokemon Diamond and Pearl - Route 209",
+      "titleOther": "",
+      "artist": "Hitomi Sato",
+      "artistOther": "佐藤仁美",
+      "instrument": "Piano",
+      "tags": ["Pokemon", "DPPt"],
+      "dateCreated": "2025-01-01",
+      "pdfUrl": "/sheets/",
+      "category": "game"
     }
   ]
 }
