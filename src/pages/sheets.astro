@@ -5,8 +5,15 @@ import { getSheets, type Sheet } from '../lib/sheets';
 
 const pageTitle: string = 'Sheets';
 
+const collator = new Intl.Collator(undefined, {
+  numeric: true,
+  sensitivity: 'base',
+});
+
 const sheets: Sheet[] = await getSheets();
-const sortedSheets = [...sheets].sort((a, b) => a.title.localeCompare(b.title));
+const sortedSheets = [...sheets].sort((a, b) =>
+  collator.compare(a.title, b.title),
+);
 const japaneseSheets = sortedSheets.filter(
   (sheet) => sheet.category === 'japanese',
 );
@@ -34,7 +41,8 @@ const gameSheets = sortedSheets.filter((sheet) => sheet.category === 'game');
 <BaseLayout pageTitle={pageTitle}>
   <p class="mb-md">It's sheet music.</p>
 
-  <!-- TODO: Sort -->
+  <!-- TODO: Sort icon animation -->
+  <!-- TODO: No results row -->
   <!-- TODO: Mobile -->
   <!-- TODO: Add other categories -->
   <!-- TODO: GET from CDN -->
@@ -93,6 +101,10 @@ const gameSheets = sortedSheets.filter((sheet) => sheet.category === 'game');
       });
 
       const noResultsRow = document.querySelector(`#${tableId} .no-results`);
+      // TODO: Handle no results properly.
+      if (!noResultsRow) {
+        return;
+      }
       if (!hasResults) {
         noResultsRow.classList.remove('hidden');
       } else {

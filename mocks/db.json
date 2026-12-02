@@ -59,6 +59,18 @@
       "dateCreated": "2026-01-10",
       "pdfUrl": "/sheets/Koji_Kondo_-_Super_Mario_Bros_Theme-Guitar.pdf",
       "category": "game"
+    },
+    {
+      "id": "0006",
+      "title": "We Are!",
+      "titleOther": "",
+      "artist": "Kohei Tanaka",
+      "artistOther": "田中公平",
+      "instrument": "Synth",
+      "tags": ["Anime", "One Piece"],
+      "dateCreated": "2026-06-05",
+      "pdfUrl": "/sheets/Kohei_Tanaka_-_One_Piece_Main_Theme-Drums.pdf",
+      "category": "japanese"
     }
   ]
 }

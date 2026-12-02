@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import logoImage from '../assets/icons/woodocube-logo.svg';
+import Icons from '../components/Icons.astro';
 import Navigation from '../components/Navigation.astro';
 import '../styles/global.css';
 
@@ -53,5 +54,6 @@ const heading = Astro.props.pageTitle;
       )}
       <slot />
     </main>
+    <Icons />
   </body>
 </html>

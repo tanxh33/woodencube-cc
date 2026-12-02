@@ -93,31 +93,135 @@ const { class: className, id, caption, sheets } = Astro.props;
     margin-bottom: 10px;
     font-size: 1.2em;
   }
+
+  button.sort-button {
+    background: none;
+    border: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  /* Row sorting animation */
+  tbody tr {
+    view-transition-name: match-element;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    ::view-transition-group(*),
+    ::view-transition-old(*),
+    ::view-transition-new(*) {
+      animation: none;
+    }
+  }
+
+  .sort-icon {
+    width: 24px;
+    height: 24px;
+  }
+  th:not([aria-sort]).sort-icon-sort-none,
+  th[aria-sort='ascending'] .sort-icon-sort-asc,
+  th[aria-sort='descending'] .sort-icon-sort-desc {
+    display: inline;
+  }
+  th[aria-sort] .sort-icon-sort-none,
+  th:not([aria-sort='ascending']) .sort-icon-sort-asc,
+  th:not([aria-sort='descending']) .sort-icon-sort-desc {
+    display: none;
+  }
 </style>
 
 <table id={id} class={className}>
   <caption>{caption}</caption>
   <thead>
     <tr>
-      <th>Title</th>
-      <th>Artist</th>
-      <th>Instrument</th>
-      <th>Tags</th>
-      <th>Date Created</th>
+      <th scope="col" data-type="string" aria-sort="ascending">
+        <button
+          type="button"
+          class="sort-button"
+          commandfor={id}
+          command="--sort"
+        >
+          Title
+          <svg class="sort-icon" aria-hidden="true">
+            <use class="sort-icon-sort-none" href="#icon-arrow-up-down"></use>
+            <use class="sort-icon-sort-asc" href="#icon-arrow-up-a-z"></use>
+            <use class="sort-icon-sort-desc" href="#icon-arrow-down-z-a"></use>
+          </svg>
+        </button>
+      </th>
+      <th scope="col" data-type="string">
+        <button
+          type="button"
+          class="sort-button"
+          commandfor={id}
+          command="--sort"
+        >
+          Artist
+          <svg class="sort-icon" aria-hidden="true">
+            <use class="sort-icon-sort-none" href="#icon-arrow-up-down"></use>
+            <use class="sort-icon-sort-asc" href="#icon-arrow-up-a-z"></use>
+            <use class="sort-icon-sort-desc" href="#icon-arrow-down-z-a"></use>
+          </svg>
+        </button>
+      </th>
+      <th scope="col" data-type="string">
+        <button
+          type="button"
+          class="sort-button"
+          commandfor={id}
+          command="--sort"
+        >
+          Instrument
+          <svg class="sort-icon" aria-hidden="true">
+            <use class="sort-icon-sort-none" href="#icon-arrow-up-down"></use>
+            <use class="sort-icon-sort-asc" href="#icon-arrow-up-a-z"></use>
+            <use class="sort-icon-sort-desc" href="#icon-arrow-down-z-a"></use>
+          </svg>
+        </button>
+      </th>
+      <th scope="col" data-type="string">
+        Tags
+      </th>
+      <th scope="col" data-type="date">
+        <button
+          type="button"
+          class="sort-button"
+          commandfor={id}
+          command="--sort"
+        >
+          Date Created
+          <svg class="sort-icon" aria-hidden="true">
+            <use class="sort-icon-sort-none" href="#icon-arrow-up-down"></use>
+            <use class="sort-icon-sort-asc" href="#icon-arrow-up-a-z"></use>
+            <use class="sort-icon-sort-desc" href="#icon-arrow-down-z-a"></use>
+          </svg>
+        </button>
+      </th>
     </tr>
   </thead>
   <tbody>
-    <tr class="no-results hidden">
+    <!-- <tr class="no-results hidden">
       <td colspan="5">¯\_(ツ)_/¯</td>
-    </tr>
+    </tr> -->
     {sheets.map((sheet: Sheet) => (
       <tr data-id={sheet.id}>
-        <td>
+        <td data-value={sheet.title}>
           <a href={sheet.pdfUrl} target="_blank" rel="noopener noreferrer">
             {sheet.title}
+            {sheet.titleOther && (
+              <>
+                <br />
+                <span class="lang-cjk">{sheet.titleOther}</span>
+              </>
+            )}
           </a>
         </td>
-        <td>
+        <td data-value={sheet.artist}>
           {sheet.artist}
           {sheet.artistOther && (
             <>
@@ -126,10 +230,70 @@ const { class: className, id, caption, sheets } = Astro.props;
             </>
           )}
         </td>
-        <td>{sheet.instrument}</td>
-        <td>{sheet.tags.join(', ')}</td>
-        <td>{sheet.dateCreated}</td>
+        <td data-value={sheet.instrument}>{sheet.instrument}</td>
+        <td data-value={sheet.tags.join(', ')}>{sheet.tags.join(', ')}</td>
+        <td data-value={sheet.dateCreated}>{sheet.dateCreated}</td>
       </tr>
     ))}
   </tbody>
 </table>
+
+<script define:vars={{ id }}>
+  const table = document.getElementById(id);
+
+  table.addEventListener('command', (event) => {
+    if (event.command !== '--sort') return;
+
+    // Reset aria-sort on column header
+    const th = event.source.closest('th');
+    const currentDir = th.getAttribute('aria-sort');
+    const newDir = currentDir === 'ascending' ? 'descending' : 'ascending';
+    for (const header of table.tHead.rows[0].cells) {
+      header.removeAttribute('aria-sort');
+    }
+    th.setAttribute('aria-sort', newDir);
+
+    const tbody = table.tBodies[0];
+    const rows = sortRows(
+      [...tbody.rows],
+      th.cellIndex,
+      th.dataset.type,
+      newDir,
+    );
+    reorderWithTransition(tbody, rows);
+  });
+
+  const collator = new Intl.Collator(undefined, {
+    numeric: true,
+    sensitivity: 'base',
+  });
+
+  function sortRows(rows, columnIndex, dataType, direction) {
+    const factor = direction === 'ascending' ? 1 : -1;
+    const value = (row) =>
+      row.cells[columnIndex].dataset.value ??
+      row.cells[columnIndex].textContent.trim();
+
+    return rows.sort(
+      (a, b) =>
+        factor *
+        (dataType === 'number'
+          ? value(a) - value(b)
+          : dataType === 'date'
+            ? new Date(value(a)) - new Date(value(b))
+            : collator.compare(value(a), value(b))),
+    );
+  }
+
+  function reorder(container, orderedRows) {
+    for (const rows of orderedRows) {
+      container.moveBefore(rows, null);
+    }
+  }
+
+  function reorderWithTransition(container, orderedRows) {
+    document.startViewTransition(() => {
+      reorder(container, orderedRows);
+    });
+  }
+</script>

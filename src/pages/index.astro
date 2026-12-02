@@ -64,7 +64,7 @@ const allPosts = [
 <BaseLayout pageTitle="wooden cube">
   <div class="grid">
     <section>
-      <h2>
+      <h2 class="mb-md">
         <a href="/sheets">Sheet Music</a>
       </h2>
 
@@ -84,7 +84,7 @@ const allPosts = [
     </section>
 
     <section>
-      <h2>Posts</h2>
+      <h2 class="h2-md">Posts</h2>
       {allPosts.map((post: any) => (
         <div class="post-item">
           <a href={post.url}>{post.title}</a> - {post.date}
