@@ -122,16 +122,37 @@ const { class: className, id, caption, sheets } = Astro.props;
   .sort-icon {
     width: 24px;
     height: 24px;
+    --anim-duration: 0.3s;
   }
-  th:not([aria-sort]).sort-icon-sort-none,
-  th[aria-sort='ascending'] .sort-icon-sort-asc,
-  th[aria-sort='descending'] .sort-icon-sort-desc {
-    display: inline;
+
+  th[aria-sort] .sort-icon-none,
+  th:not([aria-sort='ascending']) .sort-icon-asc,
+  th:not([aria-sort='descending']) .sort-icon-desc {
+    animation: slide-out-to-top var(--anim-duration) ease forwards;
   }
-  th[aria-sort] .sort-icon-sort-none,
-  th:not([aria-sort='ascending']) .sort-icon-sort-asc,
-  th:not([aria-sort='descending']) .sort-icon-sort-desc {
-    display: none;
+
+  th:not([aria-sort]) .sort-icon-none,
+  th[aria-sort='ascending'] .sort-icon-asc,
+  th[aria-sort='descending'] .sort-icon-desc {
+    animation: slide-in-from-below var(--anim-duration) ease forwards;
+  }
+
+  @keyframes slide-in-from-below {
+    0% {
+      transform: translateY(24px);
+    }
+    100% {
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes slide-out-to-top {
+    0% {
+      transform: translateY(0);
+    }
+    100% {
+      transform: translateY(-24px);
+    }
   }
 </style>
 
@@ -148,9 +169,9 @@ const { class: className, id, caption, sheets } = Astro.props;
         >
           Title
           <svg class="sort-icon" aria-hidden="true">
-            <use class="sort-icon-sort-none" href="#icon-arrow-up-down"></use>
-            <use class="sort-icon-sort-asc" href="#icon-arrow-up-a-z"></use>
-            <use class="sort-icon-sort-desc" href="#icon-arrow-down-z-a"></use>
+            <use class="sort-icon-none" href="#icon-arrow-up-down"></use>
+            <use class="sort-icon-asc" href="#icon-arrow-up-a-z"></use>
+            <use class="sort-icon-desc" href="#icon-arrow-down-z-a"></use>
           </svg>
         </button>
       </th>
@@ -163,9 +184,9 @@ const { class: className, id, caption, sheets } = Astro.props;
         >
           Artist
           <svg class="sort-icon" aria-hidden="true">
-            <use class="sort-icon-sort-none" href="#icon-arrow-up-down"></use>
-            <use class="sort-icon-sort-asc" href="#icon-arrow-up-a-z"></use>
-            <use class="sort-icon-sort-desc" href="#icon-arrow-down-z-a"></use>
+            <use class="sort-icon-none" href="#icon-arrow-up-down"></use>
+            <use class="sort-icon-asc" href="#icon-arrow-up-a-z"></use>
+            <use class="sort-icon-desc" href="#icon-arrow-down-z-a"></use>
           </svg>
         </button>
       </th>
@@ -178,9 +199,9 @@ const { class: className, id, caption, sheets } = Astro.props;
         >
           Instrument
           <svg class="sort-icon" aria-hidden="true">
-            <use class="sort-icon-sort-none" href="#icon-arrow-up-down"></use>
-            <use class="sort-icon-sort-asc" href="#icon-arrow-up-a-z"></use>
-            <use class="sort-icon-sort-desc" href="#icon-arrow-down-z-a"></use>
+            <use class="sort-icon-none" href="#icon-arrow-up-down"></use>
+            <use class="sort-icon-asc" href="#icon-arrow-up-a-z"></use>
+            <use class="sort-icon-desc" href="#icon-arrow-down-z-a"></use>
           </svg>
         </button>
       </th>
@@ -196,9 +217,9 @@ const { class: className, id, caption, sheets } = Astro.props;
         >
           Date Created
           <svg class="sort-icon" aria-hidden="true">
-            <use class="sort-icon-sort-none" href="#icon-arrow-up-down"></use>
-            <use class="sort-icon-sort-asc" href="#icon-arrow-up-a-z"></use>
-            <use class="sort-icon-sort-desc" href="#icon-arrow-down-z-a"></use>
+            <use class="sort-icon-none" href="#icon-arrow-up-down"></use>
+            <use class="sort-icon-asc" href="#icon-arrow-up-a-z"></use>
+            <use class="sort-icon-desc" href="#icon-arrow-down-z-a"></use>
           </svg>
         </button>
       </th>
