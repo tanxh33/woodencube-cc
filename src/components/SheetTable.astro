@@ -41,6 +41,7 @@ const { class: className, id, caption, sheets } = Astro.props;
   td {
     border: 2px dashed #451722;
     border-top: none;
+    white-space: pre-line;
   }
   th:nth-child(1),
   td:nth-child(1) {
@@ -92,6 +93,7 @@ const { class: className, id, caption, sheets } = Astro.props;
     font-weight: bold;
     margin-bottom: 10px;
     font-size: 1.2em;
+    width: max-content;
   }
 
   button.sort-button {
@@ -104,6 +106,7 @@ const { class: className, id, caption, sheets } = Astro.props;
     display: inline-flex;
     align-items: center;
     gap: 5px;
+    width: max-content;
   }
 
   /* Row sorting animation */
@@ -154,110 +157,176 @@ const { class: className, id, caption, sheets } = Astro.props;
       transform: translateY(-24px);
     }
   }
+
+  /* Responsive table styling */
+  .table-wrapper {
+    container-type: inline-size;
+  }
+
+  @container (width < 600px) {
+    table,
+    thead,
+    tbody,
+    tr,
+    th,
+    td {
+      display: block;
+    }
+    thead {
+      display: none;
+    }
+    tr {
+      margin-block-end: 10px;
+    }
+    table {
+      --label-1: 'Title';
+      --label-2: 'Artist';
+      --label-3: 'Instrument';
+      --label-4: 'Tags';
+      --label-5: 'Date Created';
+    }
+    td:nth-child(1) {
+      border: 2px solid #451722;
+      background: #e9cccc;
+    }
+    td:last-child {
+      border-bottom: 2px solid #451722;
+    }
+    td {
+      background: #f0dfdf;
+      white-space: unset;
+      border-left: 2px solid #451722;
+      border-right: 2px solid #451722;
+    }
+    td:nth-child(1),
+    td:nth-child(2),
+    td:nth-child(3),
+    td:nth-child(4),
+    td:nth-child(5) {
+      width: unset;
+    }
+    td:nth-child(2)::before {
+      content: var(--label-2) ': ';
+      font-weight: bold;
+    }
+
+    td:nth-child(3)::before {
+      content: var(--label-3) ': ';
+      font-weight: bold;
+    }
+    td:nth-child(4)::before {
+      content: var(--label-4) ': ';
+      font-weight: bold;
+    }
+    td:nth-child(5)::before {
+      content: var(--label-5) ': ';
+      font-weight: bold;
+    }
+  }
 </style>
 
-<table id={id} class={className}>
-  <caption>{caption}</caption>
-  <thead>
-    <tr>
-      <th scope="col" data-type="string" aria-sort="ascending">
-        <button
-          type="button"
-          class="sort-button"
-          commandfor={id}
-          command="--sort"
-        >
-          Title
-          <svg class="sort-icon" aria-hidden="true">
-            <use class="sort-icon-none" href="#icon-arrow-up-down"></use>
-            <use class="sort-icon-asc" href="#icon-arrow-up-a-z"></use>
-            <use class="sort-icon-desc" href="#icon-arrow-down-z-a"></use>
-          </svg>
-        </button>
-      </th>
-      <th scope="col" data-type="string">
-        <button
-          type="button"
-          class="sort-button"
-          commandfor={id}
-          command="--sort"
-        >
-          Artist
-          <svg class="sort-icon" aria-hidden="true">
-            <use class="sort-icon-none" href="#icon-arrow-up-down"></use>
-            <use class="sort-icon-asc" href="#icon-arrow-up-a-z"></use>
-            <use class="sort-icon-desc" href="#icon-arrow-down-z-a"></use>
-          </svg>
-        </button>
-      </th>
-      <th scope="col" data-type="string">
-        <button
-          type="button"
-          class="sort-button"
-          commandfor={id}
-          command="--sort"
-        >
-          Instrument
-          <svg class="sort-icon" aria-hidden="true">
-            <use class="sort-icon-none" href="#icon-arrow-up-down"></use>
-            <use class="sort-icon-asc" href="#icon-arrow-up-a-z"></use>
-            <use class="sort-icon-desc" href="#icon-arrow-down-z-a"></use>
-          </svg>
-        </button>
-      </th>
-      <th scope="col" data-type="string">
-        Tags
-      </th>
-      <th scope="col" data-type="date">
-        <button
-          type="button"
-          class="sort-button"
-          commandfor={id}
-          command="--sort"
-        >
-          Date Created
-          <svg class="sort-icon" aria-hidden="true">
-            <use class="sort-icon-none" href="#icon-arrow-up-down"></use>
-            <use class="sort-icon-asc" href="#icon-arrow-up-a-z"></use>
-            <use class="sort-icon-desc" href="#icon-arrow-down-z-a"></use>
-          </svg>
-        </button>
-      </th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr class="no-results hidden">
-      <td colspan="5">¯\_(ツ)_/¯</td>
-    </tr>
-    {sheets.map((sheet: Sheet) => (
-      <tr data-id={sheet.id}>
-        <td data-value={sheet.title}>
-          <a href={sheet.pdfUrl} target="_blank" rel="noopener noreferrer">
-            {sheet.title}
-            {sheet.titleOther && (
+<div class="table-wrapper">
+  <table id={id} class={className}>
+    <caption id="sheet-table-caption">{caption}</caption>
+    <thead>
+      <tr>
+        <th scope="col" data-type="string" aria-sort="ascending">
+          <button
+            type="button"
+            class="sort-button"
+            commandfor={id}
+            command="--sort"
+          >
+            Title
+            <svg class="sort-icon" aria-hidden="true">
+              <use class="sort-icon-none" href="#icon-arrow-up-down"></use>
+              <use class="sort-icon-asc" href="#icon-arrow-up-a-z"></use>
+              <use class="sort-icon-desc" href="#icon-arrow-down-z-a"></use>
+            </svg>
+          </button>
+        </th>
+        <th scope="col" data-type="string">
+          <button
+            type="button"
+            class="sort-button"
+            commandfor={id}
+            command="--sort"
+          >
+            Artist
+            <svg class="sort-icon" aria-hidden="true">
+              <use class="sort-icon-none" href="#icon-arrow-up-down"></use>
+              <use class="sort-icon-asc" href="#icon-arrow-up-a-z"></use>
+              <use class="sort-icon-desc" href="#icon-arrow-down-z-a"></use>
+            </svg>
+          </button>
+        </th>
+        <th scope="col" data-type="string">
+          <button
+            type="button"
+            class="sort-button"
+            commandfor={id}
+            command="--sort"
+          >
+            Instrument
+            <svg class="sort-icon" aria-hidden="true">
+              <use class="sort-icon-none" href="#icon-arrow-up-down"></use>
+              <use class="sort-icon-asc" href="#icon-arrow-up-a-z"></use>
+              <use class="sort-icon-desc" href="#icon-arrow-down-z-a"></use>
+            </svg>
+          </button>
+        </th>
+        <th scope="col" data-type="string">
+          Tags
+        </th>
+        <th scope="col" data-type="date">
+          <button
+            type="button"
+            class="sort-button"
+            commandfor={id}
+            command="--sort"
+          >
+            Date Created
+            <svg class="sort-icon" aria-hidden="true">
+              <use class="sort-icon-none" href="#icon-arrow-up-down"></use>
+              <use class="sort-icon-asc" href="#icon-arrow-up-a-z"></use>
+              <use class="sort-icon-desc" href="#icon-arrow-down-z-a"></use>
+            </svg>
+          </button>
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="no-results hidden">
+        <td colspan="5">¯\_(ツ)_/¯</td>
+      </tr>
+      {sheets.map((sheet: Sheet) => (
+        <tr data-id={sheet.id}>
+          <td data-value={sheet.title}>
+            <a href={sheet.pdfUrl} target="_blank" rel="noopener noreferrer">
+              {sheet.title}
+              {sheet.titleOther && (
+                <>
+                  <span class="lang-cjk">{'\n' + sheet.titleOther}</span>
+                </>
+              )}
+            </a>
+          </td>
+          <td data-value={sheet.artist}>
+            {sheet.artist}
+            {sheet.artistOther && (
               <>
-                <br />
-                <span class="lang-cjk">{sheet.titleOther}</span>
+                <span class="lang-cjk">{'\n' + sheet.artistOther}</span>
               </>
             )}
-          </a>
-        </td>
-        <td data-value={sheet.artist}>
-          {sheet.artist}
-          {sheet.artistOther && (
-            <>
-              <br />
-              <span class="lang-cjk">{sheet.artistOther}</span>
-            </>
-          )}
-        </td>
-        <td data-value={sheet.instrument}>{sheet.instrument}</td>
-        <td data-value={sheet.tags.join(', ')}>{sheet.tags.join(', ')}</td>
-        <td data-value={sheet.dateCreated}>{sheet.dateCreated}</td>
-      </tr>
-    ))}
-  </tbody>
-</table>
+          </td>
+          <td data-value={sheet.instrument}>{sheet.instrument}</td>
+          <td data-value={sheet.tags.join(', ')}>{sheet.tags.join(', ')}</td>
+          <td data-value={sheet.dateCreated}>{sheet.dateCreated}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>
 
 <script define:vars={{ id }}>
   const table = document.getElementById(id);
