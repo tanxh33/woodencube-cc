@@ -31,10 +31,10 @@ const { class: className, id, caption, sheets } = Astro.props;
     border-right: 2px solid #451722;
   }
 
-  tr:nth-child(even) {
+  tr:nth-child(even of :not(.hidden)) {
     background-color: #f0dfdf;
   }
-  tr:nth-child(odd) {
+  tr:nth-child(odd of :not(.hidden)) {
     background-color: #e9cccc;
   }
 
@@ -226,9 +226,9 @@ const { class: className, id, caption, sheets } = Astro.props;
     </tr>
   </thead>
   <tbody>
-    <!-- <tr class="no-results hidden">
+    <tr class="no-results hidden">
       <td colspan="5">¯\_(ツ)_/¯</td>
-    </tr> -->
+    </tr>
     {sheets.map((sheet: Sheet) => (
       <tr data-id={sheet.id}>
         <td data-value={sheet.title}>

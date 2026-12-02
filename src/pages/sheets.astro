@@ -41,7 +41,6 @@ const gameSheets = sortedSheets.filter((sheet) => sheet.category === 'game');
 <BaseLayout pageTitle={pageTitle}>
   <p class="mb-md">It's sheet music.</p>
 
-  <!-- TODO: No results row -->
   <!-- TODO: Mobile -->
   <!-- TODO: Add other categories -->
   <!-- TODO: GET from CDN -->
@@ -100,10 +99,6 @@ const gameSheets = sortedSheets.filter((sheet) => sheet.category === 'game');
       });
 
       const noResultsRow = document.querySelector(`#${tableId} .no-results`);
-      // TODO: Handle no results properly.
-      if (!noResultsRow) {
-        return;
-      }
       if (!hasResults) {
         noResultsRow.classList.remove('hidden');
       } else {
