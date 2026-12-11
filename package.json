@@ -10,13 +10,12 @@
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
-    "generate-types": "wrangler types"
+    "dev:server": "npx json-server --watch mocks/db.json"
   },
   "dependencies": {
-    "@astrojs/cloudflare": "^14.4.11",
     "astro": "^7.4.13"
   },
   "devDependencies": {
-    "wrangler": "^4.173.1"
+    "json-server": "^1.0.0-beta.15"
   }
 }
