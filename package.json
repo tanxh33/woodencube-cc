@@ -9,13 +9,9 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro",
-    "dev:server": "npx json-server --watch mocks/db.json"
+    "astro": "astro"
   },
   "dependencies": {
     "astro": "^7.4.13"
-  },
-  "devDependencies": {
-    "json-server": "^1.0.0-beta.15"
   }
 }
