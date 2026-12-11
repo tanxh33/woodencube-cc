@@ -1,26 +1,16 @@
-export type SheetCategory = 'japanese' | 'game' | 'other';
+import { gameSheets } from '../data/sheets-game.ts';
+import { japaneseSheets } from '../data/sheets-japanese.ts';
+import type { Sheet, SheetCategory } from '../types/sheets.ts';
 
-export type Sheet = {
-  id: string;
-  title: string;
-  titleOther: string;
-  artist: string;
-  artistOther: string;
-  instrument: string;
-  tags: string[];
-  pdfUrl: string;
-  dateCreated: string;
-  category: SheetCategory;
-};
-
-export async function getSheets(): Promise<Sheet[]> {
-  const configuredUrl = import.meta.env.SHEETS_MANIFEST_URL;
-  if (!configuredUrl) throw new Error('SHEETS_MANIFEST_URL is not set');
-
-  const response = await fetch(new URL(configuredUrl));
-  if (!response.ok) {
-    throw new Error(`Could not load sheets manifest: ${response.status}`);
+export function getSheets(category?: SheetCategory): Sheet[] {
+  switch (category) {
+    case 'game':
+      return gameSheets;
+    case 'japanese':
+      return japaneseSheets;
+    case 'other':
+      return [];
+    default:
+      return [...gameSheets, ...japaneseSheets];
   }
-
-  return (await response.json()) as Sheet[];
 }

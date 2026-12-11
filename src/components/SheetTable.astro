@@ -1,5 +1,5 @@
 ---
-import type { Sheet } from '../lib/sheets';
+import type { Sheet } from '../types/sheets';
 
 const { class: className, id, caption, sheets } = Astro.props;
 ---
@@ -13,6 +13,7 @@ const { class: className, id, caption, sheets } = Astro.props;
   th,
   td {
     padding: 8px;
+    background-clip: padding-box;
   }
 
   th {
@@ -31,10 +32,10 @@ const { class: className, id, caption, sheets } = Astro.props;
     border-right: 2px solid #451722;
   }
 
-  tr:nth-child(even of :not(.hidden)) {
+  tr:nth-child(even of :not(.hidden)) > td {
     background-color: #f0dfdf;
   }
-  tr:nth-child(odd of :not(.hidden)) {
+  tr:nth-child(odd of :not(.hidden)) > td {
     background-color: #e9cccc;
   }
 
@@ -183,7 +184,7 @@ const { class: className, id, caption, sheets } = Astro.props;
       --label-2: 'Artist';
       --label-3: 'Instrument';
       --label-4: 'Tags';
-      --label-5: 'Date Created';
+      --label-5: 'Date Modified';
     }
     td:nth-child(1) {
       border: 2px solid #451722;
@@ -285,7 +286,7 @@ const { class: className, id, caption, sheets } = Astro.props;
             commandfor={id}
             command="--sort"
           >
-            Date Created
+            Date Modified
             <svg class="sort-icon" aria-hidden="true">
               <use class="sort-icon-none" href="#icon-arrow-up-down"></use>
               <use class="sort-icon-asc" href="#icon-arrow-up-a-z"></use>
@@ -321,7 +322,7 @@ const { class: className, id, caption, sheets } = Astro.props;
           </td>
           <td data-value={sheet.instrument}>{sheet.instrument}</td>
           <td data-value={sheet.tags.join(', ')}>{sheet.tags.join(', ')}</td>
-          <td data-value={sheet.dateCreated}>{sheet.dateCreated}</td>
+          <td data-value={sheet.dateModified}>{sheet.dateModified}</td>
         </tr>
       ))}
     </tbody>

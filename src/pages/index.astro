@@ -1,10 +1,11 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { getSheets, type Sheet } from '../lib/sheets';
+import { getSheets } from '../lib/sheets';
+import type { Sheet } from '../types/sheets';
 
 const sheets: Sheet[] = await getSheets();
 const latestSheets = [...sheets]
-  .sort((a, b) => Date.parse(b.dateCreated) - Date.parse(a.dateCreated))
+  .sort((a, b) => Date.parse(b.dateModified) - Date.parse(a.dateModified))
   .slice(0, 5);
 
 const allPosts = [
@@ -77,7 +78,7 @@ const allPosts = [
             </span>
             <span>{sheet.artist}</span>
             <span>{sheet.instrument}</span>
-            <span style="color: #444">{sheet.dateCreated}</span>
+            <span style="color: #444">{sheet.dateModified}</span>
           </li>
         ))}
       </ol>

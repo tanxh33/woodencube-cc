@@ -1,7 +1,8 @@
 ---
 import SheetTable from '../components/SheetTable.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { getSheets, type Sheet } from '../lib/sheets';
+import { getSheets } from '../lib/sheets';
+import type { Sheet } from '../types/sheets';
 
 const pageTitle: string = 'Sheets';
 
@@ -10,14 +11,11 @@ const collator = new Intl.Collator(undefined, {
   sensitivity: 'base',
 });
 
-const sheets: Sheet[] = await getSheets();
-const sortedSheets = [...sheets].sort((a, b) =>
-  collator.compare(a.title, b.title),
-);
-const japaneseSheets = sortedSheets.filter(
-  (sheet) => sheet.category === 'japanese',
-);
-const gameSheets = sortedSheets.filter((sheet) => sheet.category === 'game');
+const sortFunction: (a: Sheet, b: Sheet) => number = (a, b) =>
+  collator.compare(a.title, b.title);
+
+const gameSheets = getSheets('game').sort(sortFunction);
+const japaneseSheets = getSheets('japanese').sort(sortFunction);
 ---
 
 <style>
@@ -41,9 +39,7 @@ const gameSheets = sortedSheets.filter((sheet) => sheet.category === 'game');
 <BaseLayout pageTitle={pageTitle}>
   <p class="mb-md">It's sheet music.</p>
 
-  <!-- TODO: Mobile -->
-  <!-- TODO: Add other categories -->
-  <!-- TODO: GET from CDN -->
+  <!-- TODO: Multiple arrangements -->
 
   <div class="search-container mb-md">
     <label for="search">Search</label>
@@ -87,7 +83,7 @@ const gameSheets = sortedSheets.filter((sheet) => sheet.category === 'game');
             sheet.artistOther,
             sheet.instrument,
             sheet.tags.join(', '),
-            sheet.dateCreated,
+            sheet.dateModified,
           ];
           if (fields.some((field) => field.toLocaleLowerCase().includes(val))) {
             row.classList.remove('hidden');
