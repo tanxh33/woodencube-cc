@@ -1,5 +1,6 @@
 ---
 // TODO: Colour theme switcher
+// TODO: More icons
 // TODO: Headings with anchor link
 
 import BaseLayout from '../layouts/BaseLayout.astro';
@@ -58,7 +59,7 @@ const allPosts = [
   section {
     padding: 20px;
     height: fit-content;
-    border: 2px solid black;
+    border: 2px solid var(--text-primary);
     border-radius: 10px;
     corner-shape: bevel;
   }
@@ -72,10 +73,10 @@ const allPosts = [
     flex-direction: column;
     gap: 5px;
     padding: 10px 0;
-    border-top: 2px dashed black;
+    border-top: 2px dashed var(--text-primary);
   }
   .sheet-item:first-child {
-    border-top: 1px solid black;
+    border-top: 1px solid var(--text-primary);
   }
   .sheet-item:last-child {
     padding-bottom: 0;

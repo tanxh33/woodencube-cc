@@ -1,0 +1,29 @@
+:root {
+  --surface-color: #f0dfdf;
+  --surface-tint: #e2c4c4;
+  --surface-alternative: #f3b6b6;
+
+  --text-primary: #18181b;
+  --border-primary: #18181b;
+
+  --accent-color: #451722;
+  --accent-text: #451722;
+  --accent-hover: oklch(from var(--accent-color) calc(l + 0.1) c h);
+  --accent-contrast: oklch(from var(--accent-color) 0.8 c h);
+}
+
+[data-theme='yamanote'] {
+  --surface-color: #e5ebdc;
+  --surface-tint: oklch(
+    from var(--surface-color) calc(l * 0.98) calc(c + 0.02) h
+  );
+  --surface-alternative: #b5d699;
+
+  --text-primary: #181b18;
+  --border-primary: #181b18;
+
+  --accent-color: #98cd32;
+  --accent-text: oklch(from var(--accent-color) calc(l - 0.2) c h);
+  --accent-hover: oklch(from var(--accent-color) calc(l - 0.1) c h);
+  --accent-contrast: #fff;
+}

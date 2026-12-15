@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import logoImage from '../assets/icons/woodocube-logo.svg';
 import Icons from '../components/Icons.astro';
 import Navigation from '../components/Navigation.astro';
+import '../styles/colours.css';
 import '../styles/global.css';
 
 let pageTitle: string = 'wooden cube';
@@ -42,7 +43,7 @@ const heading = Astro.props.pageTitle;
     <meta name="generator" content={Astro.generator} />
     <title>{pageTitle}</title>
   </head>
-  <body>
+  <body data-theme="yamanote">
     <Navigation />
 
     <main>

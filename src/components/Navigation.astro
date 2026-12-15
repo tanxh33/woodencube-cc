@@ -4,7 +4,10 @@ import { Image } from 'astro:assets';
 
 <style>
   nav {
-    background-color: #451722;
+    background-color: var(--accent-color);
+    position: sticky;
+    top: 0;
+    z-index: 1;
   }
 
   .wrapper {
@@ -17,16 +20,16 @@ import { Image } from 'astro:assets';
 
   nav a {
     padding: 10px;
-    color: #f3b6b6;
+    color: var(--accent-contrast);
     text-decoration: none;
   }
 
   nav a:hover {
     text-decoration: underline;
-    background-color: #602f2f;
+    background-color: var(--accent-hover);
   }
 
-  nav a:focus {
+  nav a:focus-visible {
     outline-offset: -2px;
     outline-color: initial;
   }

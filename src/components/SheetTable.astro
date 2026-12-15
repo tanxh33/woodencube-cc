@@ -61,6 +61,13 @@ const { class: className, id, caption, sheets } = Astro.props;
     width: max-content;
   }
 
+  button.sort-button:focus-visible {
+    outline-style: dotted;
+    outline-width: 2px;
+    outline-offset: 2px;
+    outline-color: var(--bg-secondary);
+  }
+
   li {
     line-height: 1.5;
   }
@@ -72,30 +79,30 @@ const { class: className, id, caption, sheets } = Astro.props;
 
   @container (width >= 600px) {
     th {
-      border-top: 2px solid #451722;
-      border-right: 2px dashed #f0dfdf;
-      background-color: #451722;
-      color: #f3b6b6;
+      border-top: 2px solid var(--accent-color);
+      border-right: 2px dashed var(--surface-color);
+      background-color: var(--accent-color);
+      color: var(--accent-contrast);
       font-weight: bold;
       text-align: left;
     }
 
     th:first-child {
-      border-left: 2px solid #451722;
+      border-left: 2px solid var(--accent-color);
     }
     th:last-child {
-      border-right: 2px solid #451722;
+      border-right: 2px solid var(--accent-color);
     }
 
     tr:nth-child(even of :not(.hidden)) > td {
-      background-color: #f0dfdf;
+      background-color: var(--surface-color);
     }
     tr:nth-child(odd of :not(.hidden)) > td {
-      background-color: #e9cccc;
+      background-color: var(--surface-tint);
     }
 
     td {
-      border: 2px dashed #451722;
+      border: 2px dashed var(--accent-color);
       border-top: none;
       white-space: pre-line;
       vertical-align: text-top;
@@ -125,18 +132,18 @@ const { class: className, id, caption, sheets } = Astro.props;
       --label-5: 'Tags';
     }
     td:first-child {
-      border: 2px solid #451722;
-      background: #e9cccc;
+      border: 2px solid var(--accent-color);
+      background: var(--surface-tint);
       font-weight: bold;
     }
     td:last-child {
-      border-bottom: 2px solid #451722;
+      border-bottom: 2px solid var(--accent-color);
     }
     td {
-      background: #f0dfdf;
+      background: var(--surface-color);
       white-space: unset;
-      border-left: 2px solid #451722;
-      border-right: 2px solid #451722;
+      border-left: 2px solid var(--accent-color);
+      border-right: 2px solid var(--accent-color);
     }
     td:nth-child(2)::before {
       content: var(--label-2) ': ';
