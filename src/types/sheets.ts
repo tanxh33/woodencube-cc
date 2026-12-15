@@ -6,9 +6,14 @@ export type Sheet = {
   titleOther: string;
   artist: string;
   artistOther: string;
-  instrument: string;
+  arrangements: Arrangement[];
   tags: string[];
-  pdfUrl: string;
-  dateModified: string;
   category: SheetCategory;
+};
+
+export type Arrangement = {
+  id: string;
+  dateModified: string;
+  pdfUrl: string;
+  isLatest?: boolean;
 };

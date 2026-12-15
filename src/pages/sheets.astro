@@ -34,12 +34,16 @@ const japaneseSheets = getSheets('japanese').sort(sortFunction);
     padding: 5px;
     border: 2px solid black;
   }
+
+  @media (max-width: 600px) {
+    .search-container input {
+      width: 100%;
+    }
+  }
 </style>
 
 <BaseLayout pageTitle={pageTitle}>
   <p class="mb-md">It's sheet music.</p>
-
-  <!-- TODO: Multiple arrangements -->
 
   <div class="search-container mb-md">
     <label for="search">Search</label>
@@ -81,11 +85,14 @@ const japaneseSheets = getSheets('japanese').sort(sortFunction);
             sheet.titleOther,
             sheet.artist,
             sheet.artistOther,
-            sheet.instrument,
+            sheet.arrangements.map((arr) => arr.id).join(' '),
+            sheet.arrangements.find((arr) => arr.isLatest)?.dateModified ||
+              sheet.arrangements[0].dateModified,
             sheet.tags.join(', '),
-            sheet.dateModified,
           ];
-          if (fields.some((field) => field.toLocaleLowerCase().includes(val))) {
+          if (
+            fields.some((field) => field?.toLocaleLowerCase().includes(val))
+          ) {
             row.classList.remove('hidden');
             hasResults = true;
           } else {

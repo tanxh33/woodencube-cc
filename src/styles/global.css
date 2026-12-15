@@ -16,6 +16,11 @@ main {
   max-width: 1200px;
 }
 
+ul {
+  padding-inline-start: 20px;
+  list-style-type: square;
+}
+
 a {
   color: #451722;
 }

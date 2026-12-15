@@ -1,5 +1,5 @@
 ---
-import type { Sheet } from '../types/sheets';
+import type { Arrangement, Sheet } from '../types/sheets';
 
 const { class: className, id, caption, sheets } = Astro.props;
 ---
@@ -43,26 +43,11 @@ const { class: className, id, caption, sheets } = Astro.props;
     border: 2px dashed #451722;
     border-top: none;
     white-space: pre-line;
+    vertical-align: text-top;
   }
   th:nth-child(1),
   td:nth-child(1) {
-    width: 300px;
-  }
-  th:nth-child(2),
-  td:nth-child(2) {
-    width: 150px;
-  }
-  th:nth-child(3),
-  td:nth-child(3) {
-    width: 150px;
-  }
-  th:nth-child(4),
-  td:nth-child(4) {
-    width: 250px;
-  }
-  th:nth-child(5),
-  td:nth-child(5) {
-    width: 150px;
+    min-width: 300px;
   }
 
   tr.no-results {
@@ -182,13 +167,14 @@ const { class: className, id, caption, sheets } = Astro.props;
     table {
       --label-1: 'Title';
       --label-2: 'Artist';
-      --label-3: 'Instrument';
-      --label-4: 'Tags';
-      --label-5: 'Date Modified';
+      --label-3: 'Arrangements';
+      --label-4: 'Date Modified';
+      --label-5: 'Tags';
     }
     td:nth-child(1) {
       border: 2px solid #451722;
       background: #e9cccc;
+      font-weight: bold;
     }
     td:last-child {
       border-bottom: 2px solid #451722;
@@ -261,24 +247,7 @@ const { class: className, id, caption, sheets } = Astro.props;
             </svg>
           </button>
         </th>
-        <th scope="col" data-type="string">
-          <button
-            type="button"
-            class="sort-button"
-            commandfor={id}
-            command="--sort"
-          >
-            Instrument
-            <svg class="sort-icon" aria-hidden="true">
-              <use class="sort-icon-none" href="#icon-arrow-up-down"></use>
-              <use class="sort-icon-asc" href="#icon-arrow-up-a-z"></use>
-              <use class="sort-icon-desc" href="#icon-arrow-down-z-a"></use>
-            </svg>
-          </button>
-        </th>
-        <th scope="col" data-type="string">
-          Tags
-        </th>
+        <th scope="col">Arrangements</th>
         <th scope="col" data-type="date">
           <button
             type="button"
@@ -294,6 +263,7 @@ const { class: className, id, caption, sheets } = Astro.props;
             </svg>
           </button>
         </th>
+        <th scope="col">Tags</th>
       </tr>
     </thead>
     <tbody>
@@ -303,14 +273,12 @@ const { class: className, id, caption, sheets } = Astro.props;
       {sheets.map((sheet: Sheet) => (
         <tr data-id={sheet.id}>
           <td data-value={sheet.title}>
-            <a href={sheet.pdfUrl} target="_blank" rel="noopener noreferrer">
-              {sheet.title}
-              {sheet.titleOther && (
-                <>
-                  <span class="lang-cjk">{'\n' + sheet.titleOther}</span>
-                </>
-              )}
-            </a>
+            {sheet.title}
+            {sheet.titleOther && (
+              <>
+                <span class="lang-cjk">{'\n' + sheet.titleOther}</span>
+              </>
+            )}
           </td>
           <td data-value={sheet.artist}>
             {sheet.artist}
@@ -320,9 +288,44 @@ const { class: className, id, caption, sheets } = Astro.props;
               </>
             )}
           </td>
-          <td data-value={sheet.instrument}>{sheet.instrument}</td>
-          <td data-value={sheet.tags.join(', ')}>{sheet.tags.join(', ')}</td>
-          <td data-value={sheet.dateModified}>{sheet.dateModified}</td>
+          <td>
+            {sheet.arrangements.length > 1 ? (
+              <ul>
+                {sheet.arrangements.map((arrangement: Arrangement) => (
+                  <li>
+                    <a
+                      href={arrangement.pdfUrl}
+                      target="_blank"
+                      aria-label={`${arrangement.id}, Modified: ${arrangement.dateModified}`}
+                      title={`${arrangement.id} | Modified: ${arrangement.dateModified}`}
+                    >
+                      {arrangement.id}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              sheet.arrangements.length && (
+                <>
+                  <a href={sheet.arrangements[0].pdfUrl} target="_blank">
+                    {sheet.arrangements[0].id}
+                  </a>
+                </>
+              )
+            )}
+          </td>
+          <td
+            data-value={
+              sheet.arrangements.find((arr) => arr.isLatest)?.dateModified ||
+              sheet.arrangements[0].dateModified
+            }
+          >
+            {sheet.arrangements.find((arr) => arr.isLatest)?.dateModified ||
+              sheet.arrangements[0].dateModified}
+          </td>
+          <td data-value={sheet.tags.sort().join(', ')}>
+            {sheet.tags.join(', ')}
+          </td>
         </tr>
       ))}
     </tbody>

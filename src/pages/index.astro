@@ -1,10 +1,41 @@
 ---
+// TODO: Unit tests
+// TODO: Colour theme switcher
+// TODO: Headings with anchor link
+
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { getSheets } from '../lib/sheets';
 import type { Sheet } from '../types/sheets';
 
+type FlatArrangement = {
+  title: string;
+  titleOther: string;
+  artist: string;
+  artistOther: string;
+  arrangementId: string;
+  dateModified: string;
+  pdfUrl: string;
+};
+
 const sheets: Sheet[] = await getSheets();
-const latestSheets = [...sheets]
+
+const flatArrangements: FlatArrangement[] = [];
+
+sheets.forEach((sheet) => {
+  sheet.arrangements.forEach((arrangement) => {
+    flatArrangements.push({
+      title: sheet.title,
+      titleOther: sheet.titleOther,
+      artist: sheet.artist,
+      artistOther: sheet.artistOther,
+      arrangementId: arrangement.id,
+      dateModified: arrangement.dateModified,
+      pdfUrl: arrangement.pdfUrl,
+    });
+  });
+});
+
+const latestArrangements = flatArrangements
   .sort((a, b) => Date.parse(b.dateModified) - Date.parse(a.dateModified))
   .slice(0, 5);
 
@@ -71,14 +102,30 @@ const allPosts = [
 
       <h3>Latest</h3>
       <ol>
-        {latestSheets.map((sheet: Sheet) => (
+        {latestArrangements.map((arrangement: FlatArrangement) => (
           <li class="sheet-item">
             <span>
-              <a href={sheet.pdfUrl}>{sheet.title}</a>
+              <a href={arrangement.pdfUrl} target="_blank">
+                {arrangement.title}
+                {arrangement.titleOther && (
+                  <>
+                    {' '}
+                    <span class="lang-cjk">{arrangement.titleOther}</span>
+                  </>
+                )}
+              </a>
             </span>
-            <span>{sheet.artist}</span>
-            <span>{sheet.instrument}</span>
-            <span style="color: #444">{sheet.dateModified}</span>
+            <span>
+              {arrangement.artist}
+              {arrangement.artistOther && (
+                <>
+                  {' '}
+                  <span class="lang-cjk">{arrangement.artistOther}</span>
+                </>
+              )}
+            </span>
+            <span>{arrangement.arrangementId}</span>
+            <span style="color: #444">{arrangement.dateModified}</span>
           </li>
         ))}
       </ol>
