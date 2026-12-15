@@ -95,6 +95,10 @@ const { class: className, id, caption, sheets } = Astro.props;
     width: max-content;
   }
 
+  li {
+    line-height: 1.5;
+  }
+
   /* Row sorting animation */
   tbody tr {
     view-transition-name: match-element;
@@ -168,7 +172,7 @@ const { class: className, id, caption, sheets } = Astro.props;
       --label-1: 'Title';
       --label-2: 'Artist';
       --label-3: 'Arrangements';
-      --label-4: 'Date Modified';
+      --label-4: 'Updated';
       --label-5: 'Tags';
     }
     td:nth-child(1) {
@@ -255,7 +259,7 @@ const { class: className, id, caption, sheets } = Astro.props;
             commandfor={id}
             command="--sort"
           >
-            Date Modified
+            Updated
             <svg class="sort-icon" aria-hidden="true">
               <use class="sort-icon-none" href="#icon-arrow-up-down"></use>
               <use class="sort-icon-asc" href="#icon-arrow-up-a-z"></use>
