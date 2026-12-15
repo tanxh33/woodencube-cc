@@ -16,40 +16,6 @@ const { class: className, id, caption, sheets } = Astro.props;
     background-clip: padding-box;
   }
 
-  th {
-    border-top: 2px solid #451722;
-    border-right: 2px dashed #f0dfdf;
-    background-color: #451722;
-    color: #f3b6b6;
-    font-weight: bold;
-    text-align: left;
-  }
-
-  th:first-child {
-    border-left: 2px solid #451722;
-  }
-  th:last-child {
-    border-right: 2px solid #451722;
-  }
-
-  tr:nth-child(even of :not(.hidden)) > td {
-    background-color: #f0dfdf;
-  }
-  tr:nth-child(odd of :not(.hidden)) > td {
-    background-color: #e9cccc;
-  }
-
-  td {
-    border: 2px dashed #451722;
-    border-top: none;
-    white-space: pre-line;
-    vertical-align: text-top;
-  }
-  th:nth-child(1),
-  td:nth-child(1) {
-    min-width: 300px;
-  }
-
   tr.no-results {
     text-align: center;
   }
@@ -99,6 +65,98 @@ const { class: className, id, caption, sheets } = Astro.props;
     line-height: 1.5;
   }
 
+  /* Responsive table styling */
+  .table-wrapper {
+    container-type: inline-size;
+  }
+
+  @container (width >= 600px) {
+    th {
+      border-top: 2px solid #451722;
+      border-right: 2px dashed #f0dfdf;
+      background-color: #451722;
+      color: #f3b6b6;
+      font-weight: bold;
+      text-align: left;
+    }
+
+    th:first-child {
+      border-left: 2px solid #451722;
+    }
+    th:last-child {
+      border-right: 2px solid #451722;
+    }
+
+    tr:nth-child(even of :not(.hidden)) > td {
+      background-color: #f0dfdf;
+    }
+    tr:nth-child(odd of :not(.hidden)) > td {
+      background-color: #e9cccc;
+    }
+
+    td {
+      border: 2px dashed #451722;
+      border-top: none;
+      white-space: pre-line;
+      vertical-align: text-top;
+    }
+  }
+
+  @container (width < 600px) {
+    table,
+    thead,
+    tbody,
+    tr,
+    th,
+    td {
+      display: block;
+    }
+    thead {
+      display: none;
+    }
+    tr {
+      margin-block-end: 10px;
+    }
+    table {
+      --label-1: 'Title';
+      --label-2: 'Artist';
+      --label-3: 'Arrangements';
+      --label-4: 'Updated';
+      --label-5: 'Tags';
+    }
+    td:first-child {
+      border: 2px solid #451722;
+      background: #e9cccc;
+      font-weight: bold;
+    }
+    td:last-child {
+      border-bottom: 2px solid #451722;
+    }
+    td {
+      background: #f0dfdf;
+      white-space: unset;
+      border-left: 2px solid #451722;
+      border-right: 2px solid #451722;
+    }
+    td:nth-child(2)::before {
+      content: var(--label-2) ': ';
+      font-weight: bold;
+    }
+
+    td:nth-child(3)::before {
+      content: var(--label-3) ': ';
+      font-weight: bold;
+    }
+    td:nth-child(4)::before {
+      content: var(--label-4) ': ';
+      font-weight: bold;
+    }
+    td:nth-child(5)::before {
+      content: var(--label-5) ': ';
+      font-weight: bold;
+    }
+  }
+
   /* Row sorting animation */
   tbody tr {
     view-transition-name: match-element;
@@ -145,73 +203,6 @@ const { class: className, id, caption, sheets } = Astro.props;
     }
     100% {
       transform: translateY(-24px);
-    }
-  }
-
-  /* Responsive table styling */
-  .table-wrapper {
-    container-type: inline-size;
-  }
-
-  @container (width < 600px) {
-    table,
-    thead,
-    tbody,
-    tr,
-    th,
-    td {
-      display: block;
-    }
-    thead {
-      display: none;
-    }
-    tr {
-      margin-block-end: 10px;
-    }
-    table {
-      --label-1: 'Title';
-      --label-2: 'Artist';
-      --label-3: 'Arrangements';
-      --label-4: 'Updated';
-      --label-5: 'Tags';
-    }
-    td:nth-child(1) {
-      border: 2px solid #451722;
-      background: #e9cccc;
-      font-weight: bold;
-    }
-    td:last-child {
-      border-bottom: 2px solid #451722;
-    }
-    td {
-      background: #f0dfdf;
-      white-space: unset;
-      border-left: 2px solid #451722;
-      border-right: 2px solid #451722;
-    }
-    td:nth-child(1),
-    td:nth-child(2),
-    td:nth-child(3),
-    td:nth-child(4),
-    td:nth-child(5) {
-      width: unset;
-    }
-    td:nth-child(2)::before {
-      content: var(--label-2) ': ';
-      font-weight: bold;
-    }
-
-    td:nth-child(3)::before {
-      content: var(--label-3) ': ';
-      font-weight: bold;
-    }
-    td:nth-child(4)::before {
-      content: var(--label-4) ': ';
-      font-weight: bold;
-    }
-    td:nth-child(5)::before {
-      content: var(--label-5) ': ';
-      font-weight: bold;
     }
   }
 </style>
