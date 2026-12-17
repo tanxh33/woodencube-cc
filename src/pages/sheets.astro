@@ -48,10 +48,10 @@ const japaneseSheets = getSheets('japanese').sort(sortByArtist);
 
   <ul class="mb-md">
     <li>
-      <a href="#japanese">Japanese</a>
+      <a href="#japanese-sheets">Japanese ({japaneseSheets.length})</a>
     </li>
     <li>
-      <a href="#game">Video Game</a>
+      <a href="#game-sheets">Video Game ({gameSheets.length})</a>
     </li>
   </ul>
 
@@ -60,15 +60,21 @@ const japaneseSheets = getSheets('japanese').sort(sortByArtist);
     <input id="search" type="text" autocomplete="off" />
   </div>
 
+  <h2 id="japanese-sheets" class="mb-sm">
+    Japanese Sheets
+  </h2>
   <SheetTable
     id="japanese"
-    caption="Japanese"
+    caption="Japanese Sheets"
     sheets={japaneseSheets}
     initialSortColumn="artist"
     class="mb-lg"
   />
 
-  <SheetTable id="game" caption="Video Game" sheets={gameSheets} />
+  <h2 id="game-sheets" class="mb-sm">
+    Video Game Sheets
+  </h2>
+  <SheetTable id="game" caption="Video Game Sheets" sheets={gameSheets} />
 
   <script define:vars={{ gameSheets, japaneseSheets }}>
     const searchInput = document.getElementById('search');

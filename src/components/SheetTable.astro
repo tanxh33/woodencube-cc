@@ -8,7 +8,6 @@ const { class: className, id, caption, sheets, initialSortColumn } = Astro.props
   table {
     border-collapse: collapse;
     width: 100%;
-    scroll-margin: 50px;
   }
 
   th,
@@ -239,7 +238,7 @@ const { class: className, id, caption, sheets, initialSortColumn } = Astro.props
 
 <div class="table-wrapper">
   <table id={id} class={className}>
-    <caption>{caption}</caption>
+    <caption class="visually-hidden">{caption}</caption>
     <thead>
       <tr>
         <th scope="col" data-type="string">
