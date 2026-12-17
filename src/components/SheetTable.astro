@@ -1,7 +1,7 @@
 ---
 import type { Arrangement, Sheet } from '../types/sheets';
 
-const { class: className, id, caption, sheets } = Astro.props;
+const { class: className, id, caption, sheets, initialSortColumn } = Astro.props;
 ---
 
 <style>
@@ -80,7 +80,7 @@ const { class: className, id, caption, sheets } = Astro.props;
   @container (width >= 600px) {
     th {
       border-top: 2px solid var(--accent-color);
-      border-right: 2px dashed var(--surface-color);
+      border-right: 2px solid var(--surface-color);
       background-color: var(--accent-color);
       color: var(--accent-contrast);
       font-weight: bold;
@@ -102,7 +102,7 @@ const { class: className, id, caption, sheets } = Astro.props;
     }
 
     td {
-      border: 2px dashed var(--accent-color);
+      border: 2px solid var(--accent-color);
       border-top: none;
       white-space: pre-line;
       vertical-align: text-top;
@@ -245,13 +245,8 @@ const { class: className, id, caption, sheets } = Astro.props;
     <caption id="sheet-table-caption">{caption}</caption>
     <thead>
       <tr>
-        <th scope="col" data-type="string" aria-sort="ascending">
-          <button
-            type="button"
-            class="sort-button"
-            commandfor={id}
-            command="--sort"
-          >
+        <th scope="col" data-type="string">
+          <button type="button" class="sort-button" commandfor={id} command="--sort">
             Title
             <svg class="sort-icon" aria-hidden="true">
               <use class="sort-icon-none" href="#icon-arrow-up-down"></use>
@@ -261,12 +256,7 @@ const { class: className, id, caption, sheets } = Astro.props;
           </button>
         </th>
         <th scope="col" data-type="string">
-          <button
-            type="button"
-            class="sort-button"
-            commandfor={id}
-            command="--sort"
-          >
+          <button type="button" class="sort-button" commandfor={id} command="--sort">
             Artist
             <svg class="sort-icon" aria-hidden="true">
               <use class="sort-icon-none" href="#icon-arrow-up-down"></use>
@@ -277,12 +267,7 @@ const { class: className, id, caption, sheets } = Astro.props;
         </th>
         <th scope="col">Arrangements</th>
         <th scope="col" data-type="date">
-          <button
-            type="button"
-            class="sort-button"
-            commandfor={id}
-            command="--sort"
-          >
+          <button type="button" class="sort-button" commandfor={id} command="--sort">
             Updated
             <svg class="sort-icon" aria-hidden="true">
               <use class="sort-icon-none" href="#icon-arrow-up-down"></use>
@@ -317,30 +302,20 @@ const { class: className, id, caption, sheets } = Astro.props;
             )}
           </td>
           <td>
-            {sheet.arrangements.length > 1 ? (
-              <ul>
-                {sheet.arrangements.map((arrangement: Arrangement) => (
-                  <li>
-                    <a
-                      href={arrangement.pdfUrl}
-                      target="_blank"
-                      aria-label={`${arrangement.id}, Modified: ${arrangement.dateModified}`}
-                      title={`${arrangement.id} | Modified: ${arrangement.dateModified}`}
-                    >
-                      {arrangement.id}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            ) : (
-              sheet.arrangements.length && (
-                <>
-                  <a href={sheet.arrangements[0].pdfUrl} target="_blank">
-                    {sheet.arrangements[0].id}
+            <ul>
+              {sheet.arrangements.map((arrangement: Arrangement) => (
+                <li>
+                  <a
+                    href={arrangement.pdfUrl}
+                    target="_blank"
+                    aria-label={`${arrangement.id}, Modified: ${arrangement.dateModified}`}
+                    title={`${arrangement.id} | Modified: ${arrangement.dateModified}`}
+                  >
+                    {arrangement.id}
                   </a>
-                </>
-              )
-            )}
+                </li>
+              ))}
+            </ul>
           </td>
           <td
             data-value={
@@ -351,17 +326,17 @@ const { class: className, id, caption, sheets } = Astro.props;
             {sheet.arrangements.find((arr) => arr.isLatest)?.dateModified ||
               sheet.arrangements[0].dateModified}
           </td>
-          <td data-value={sheet.tags.sort().join(', ')}>
-            {sheet.tags.join(', ')}
-          </td>
+          <td data-value={sheet.tags.sort().join(', ')}>{sheet.tags.join(', ')}</td>
         </tr>
       ))}
     </tbody>
   </table>
 </div>
 
-<script define:vars={{ id }}>
+<script define:vars={{ id, initialSortColumn }}>
   const table = document.getElementById(id);
+
+  setInitialSort(table, initialSortColumn);
 
   table.addEventListener('command', (event) => {
     if (event.command !== '--sort') return;
@@ -393,8 +368,7 @@ const { class: className, id, caption, sheets } = Astro.props;
   function sortRows(rows, columnIndex, dataType, direction) {
     const factor = direction === 'ascending' ? 1 : -1;
     const value = (row) =>
-      row.cells[columnIndex].dataset.value ??
-      row.cells[columnIndex].textContent.trim();
+      row.cells[columnIndex].dataset.value ?? row.cells[columnIndex].textContent.trim();
 
     return rows.sort(
       (a, b) =>
@@ -417,5 +391,15 @@ const { class: className, id, caption, sheets } = Astro.props;
     document.startViewTransition(() => {
       reorder(container, orderedRows);
     });
+  }
+
+  function setInitialSort(tableElement, initialSortCol) {
+    // Set initial sorting
+    const tableHeaders = tableElement.querySelectorAll('th');
+    if (initialSortCol === 'artist') {
+      tableHeaders[1].setAttribute('aria-sort', 'ascending');
+    } else {
+      tableHeaders[0].setAttribute('aria-sort', 'ascending');
+    }
   }
 </script>

@@ -11,11 +11,11 @@ const collator = new Intl.Collator(undefined, {
   sensitivity: 'base',
 });
 
-const sortFunction: (a: Sheet, b: Sheet) => number = (a, b) =>
-  collator.compare(a.title, b.title);
+const sortByTitle: (a: Sheet, b: Sheet) => number = (a, b) => collator.compare(a.title, b.title);
+const sortByArtist: (a: Sheet, b: Sheet) => number = (a, b) => collator.compare(a.artist, b.artist);
 
-const gameSheets = getSheets('game').sort(sortFunction);
-const japaneseSheets = getSheets('japanese').sort(sortFunction);
+const gameSheets = getSheets('game').sort(sortByTitle);
+const japaneseSheets = getSheets('japanese').sort(sortByArtist);
 ---
 
 <style>
@@ -51,14 +51,9 @@ const japaneseSheets = getSheets('japanese').sort(sortFunction);
     <input id="search" type="text" autocomplete="off" />
   </div>
 
-  <SheetTable
-    class="mb-lg"
-    id="game"
-    caption="Video Game"
-    sheets={gameSheets}
-  />
+  <SheetTable class="mb-lg" id="game" caption="Video Game" sheets={gameSheets} />
 
-  <SheetTable id="japanese" caption="Japanese" sheets={japaneseSheets} />
+  <SheetTable id="japanese" caption="Japanese" sheets={japaneseSheets} initialSortColumn="artist" />
 
   <script define:vars={{ gameSheets, japaneseSheets }}>
     const searchInput = document.getElementById('search');
@@ -77,9 +72,7 @@ const japaneseSheets = getSheets('japanese').sort(sortFunction);
       let hasResults = false;
 
       sheets.forEach((sheet) => {
-        const row = document.querySelector(
-          `#${tableId} tr[data-id="${sheet.id}"]`,
-        );
+        const row = document.querySelector(`#${tableId} tr[data-id="${sheet.id}"]`);
         if (row) {
           const fields = [
             sheet.title,
@@ -91,9 +84,7 @@ const japaneseSheets = getSheets('japanese').sort(sortFunction);
               sheet.arrangements[0].dateModified,
             sheet.tags.join(', '),
           ];
-          if (
-            fields.some((field) => field?.toLocaleLowerCase().includes(val))
-          ) {
+          if (fields.some((field) => field?.toLocaleLowerCase().includes(val))) {
             row.classList.remove('hidden');
             hasResults = true;
           } else {
