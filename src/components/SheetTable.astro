@@ -8,6 +8,7 @@ const { class: className, id, caption, sheets, initialSortColumn } = Astro.props
   table {
     border-collapse: collapse;
     width: 100%;
+    scroll-margin: 50px;
   }
 
   th,
@@ -66,10 +67,6 @@ const { class: className, id, caption, sheets, initialSortColumn } = Astro.props
     outline-width: 2px;
     outline-offset: 2px;
     outline-color: var(--bg-secondary);
-  }
-
-  li {
-    line-height: 1.5;
   }
 
   /* Responsive table styling */
@@ -242,7 +239,7 @@ const { class: className, id, caption, sheets, initialSortColumn } = Astro.props
 
 <div class="table-wrapper">
   <table id={id} class={className}>
-    <caption id="sheet-table-caption">{caption}</caption>
+    <caption>{caption}</caption>
     <thead>
       <tr>
         <th scope="col" data-type="string">

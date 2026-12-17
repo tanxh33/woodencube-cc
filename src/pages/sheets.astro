@@ -46,14 +46,29 @@ const japaneseSheets = getSheets('japanese').sort(sortByArtist);
 <BaseLayout pageTitle={pageTitle}>
   <p class="mb-md">It's sheet music.</p>
 
+  <ul class="mb-md">
+    <li>
+      <a href="#japanese">Japanese</a>
+    </li>
+    <li>
+      <a href="#game">Video Game</a>
+    </li>
+  </ul>
+
   <div class="search-container mb-md">
     <label for="search">Search</label>
     <input id="search" type="text" autocomplete="off" />
   </div>
 
-  <SheetTable class="mb-lg" id="game" caption="Video Game" sheets={gameSheets} />
+  <SheetTable
+    id="japanese"
+    caption="Japanese"
+    sheets={japaneseSheets}
+    initialSortColumn="artist"
+    class="mb-lg"
+  />
 
-  <SheetTable id="japanese" caption="Japanese" sheets={japaneseSheets} initialSortColumn="artist" />
+  <SheetTable id="game" caption="Video Game" sheets={gameSheets} />
 
   <script define:vars={{ gameSheets, japaneseSheets }}>
     const searchInput = document.getElementById('search');
