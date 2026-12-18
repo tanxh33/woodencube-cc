@@ -672,7 +672,7 @@ export const japaneseSheets: Sheet[] = [
         isLatest: true,
       },
     ],
-    tags: ['J-Pop'],
+    tags: ['J-Pop', 'Inoue Yosui'],
     category: 'japanese',
   },
   {

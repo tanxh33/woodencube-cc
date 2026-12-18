@@ -150,4 +150,120 @@ export const otherSheets: Sheet[] = [
     tags: ['Anime', 'Yuru Camp △'],
     category: 'other',
   },
+  // TODO
+  // {
+  //   id: 'other-0009',
+  //   title: 'IDOL & LATIN',
+  //   titleOther: 'アイドル & LATIN',
+  //   artist: 'Jazzoppa',
+  //   artistOther: '',
+  //   arrangements: [
+  //     {
+  //       id: 'Bass',
+  //       dateModified: '2026-05-20',
+  //       pdfUrl: '',
+  //     },
+  //   ],
+  //   tags: ['Anime', 'Jazz', 'J-Pop', 'Oshi no Ko', 'YOASOBI'],
+  //   category: 'other',
+  // },
+  // {
+  //   id: 'other-0010',
+  //   title: 'Yoru ni Kakeru & FUNK',
+  //   titleOther: '夜に駆ける & FUNK',
+  //   artist: 'Jazzoppa',
+  //   artistOther: '',
+  //   arrangements: [
+  //     {
+  //       id: 'Bass',
+  //       dateModified: '2026-05-20',
+  //       pdfUrl: '',
+  //     },
+  //   ],
+  //   tags: ['Jazz', 'J-Pop', 'YOASOBI'],
+  //   category: 'other',
+  // },
+  {
+    id: 'other-0011',
+    title: 'La de da de da de da de day oh',
+    titleOther: '',
+    artist: 'bill wurtz',
+    artistOther: '',
+    arrangements: [
+      {
+        id: 'Bass',
+        dateModified: '2025-06-06',
+        pdfUrl:
+          'https://assets.woodencube.cc/La%20de%20da%20de%20da%20de%20da%20de%20day%20oh-Bass_Guitar.pdf',
+      },
+    ],
+    tags: ["It's him"],
+    category: 'other',
+  },
+  {
+    id: 'other-0012',
+    title: 'Dynamite',
+    titleOther: '',
+    artist: 'BTS',
+    artistOther: '',
+    arrangements: [
+      {
+        id: 'Bass',
+        dateModified: '2026-12-06',
+        pdfUrl: 'https://assets.woodencube.cc/BTS%20-%20Dynamite-Electric_Bass.pdf',
+      },
+    ],
+    tags: ['K-Pop', 'Disco'],
+    category: 'other',
+  },
+  {
+    id: 'other-0013',
+    title: 'Put Your Records On',
+    titleOther: '',
+    artist: 'Corinne Bailey Rae',
+    artistOther: '',
+    arrangements: [
+      {
+        id: 'Bass',
+        dateModified: '2026-12-05',
+        pdfUrl:
+          'https://assets.woodencube.cc/Corinne%20Bailey%20Rae%20-%20Put%20Your%20Records%20On-Electric_Bass.pdf',
+      },
+    ],
+    tags: ['Pop-soul'],
+    category: 'other',
+  },
+  {
+    id: 'other-0014',
+    title: 'Mamma Mia',
+    titleOther: '',
+    artist: 'ABBA',
+    artistOther: '',
+    arrangements: [
+      {
+        id: 'Bass',
+        dateModified: '2025-09-21',
+        pdfUrl: 'https://assets.woodencube.cc/ABBA%20-%20Mamma%20Mia-Electric_Bass.pdf',
+      },
+    ],
+    tags: ['Pop'],
+    category: 'other',
+  },
+  {
+    id: 'other-0015',
+    title: 'So Easy (To Fall In Love)',
+    titleOther: '',
+    artist: 'Olivia Dean',
+    artistOther: '',
+    arrangements: [
+      {
+        id: 'Bass',
+        dateModified: '2026-12-04',
+        pdfUrl:
+          'https://assets.woodencube.cc/Olivia%20Dean%20-%20So%20Easy%20(To%20Fall%20In%20Love)-Electric_Bass.pdf',
+      },
+    ],
+    tags: ['Jazz pop'],
+    category: 'other',
+  },
 ];
