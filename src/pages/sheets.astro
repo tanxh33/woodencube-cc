@@ -12,10 +12,13 @@ const collator = new Intl.Collator(undefined, {
 });
 
 const sortByTitle: (a: Sheet, b: Sheet) => number = (a, b) => collator.compare(a.title, b.title);
-const sortByArtist: (a: Sheet, b: Sheet) => number = (a, b) => collator.compare(a.artist, b.artist);
+const sortByArtist: (a: Sheet, b: Sheet) => number = (a, b) =>
+  collator.compare(a.artist, b.artist) || collator.compare(a.title, b.title);
 
 const gameSheets = getSheets('game').sort(sortByTitle);
 const japaneseSheets = getSheets('japanese').sort(sortByArtist);
+const vocaloidSheets = getSheets('vocaloid').sort(sortByArtist);
+const otherSheets = getSheets('other').sort(sortByArtist);
 ---
 
 <style>
@@ -51,7 +54,13 @@ const japaneseSheets = getSheets('japanese').sort(sortByArtist);
       <a href="#japanese-sheets">Japanese ({japaneseSheets.length})</a>
     </li>
     <li>
+      <a href="#vocaloid-sheets">Vocaloid ({vocaloidSheets.length})</a>
+    </li>
+    <li>
       <a href="#game-sheets">Video Game ({gameSheets.length})</a>
+    </li>
+    <li>
+      <a href="#other-sheets">Others ({otherSheets.length})</a>
     </li>
   </ul>
 
@@ -71,12 +80,28 @@ const japaneseSheets = getSheets('japanese').sort(sortByArtist);
     class="mb-lg"
   />
 
+  <h2 id="vocaloid-sheets" class="mb-sm">
+    Vocaloid Sheets
+  </h2>
+  <SheetTable
+    id="vocaloid"
+    caption="Vocaloid Sheets"
+    sheets={vocaloidSheets}
+    initialSortColumn="artist"
+    class="mb-lg"
+  />
+
   <h2 id="game-sheets" class="mb-sm">
     Video Game Sheets
   </h2>
-  <SheetTable id="game" caption="Video Game Sheets" sheets={gameSheets} />
+  <SheetTable id="game" caption="Video Game Sheets" sheets={gameSheets} class="mb-lg" />
 
-  <script define:vars={{ gameSheets, japaneseSheets }}>
+  <h2 id="other-sheets" class="mb-sm">
+    Other Sheets
+  </h2>
+  <SheetTable id="other" caption="Other Sheets" sheets={otherSheets} initialSortColumn="artist" />
+
+  <script define:vars={{ gameSheets, japaneseSheets, vocaloidSheets, otherSheets }}>
     const searchInput = document.getElementById('search');
     searchInput.addEventListener('input', (event) => {
       onSearchInput(event.target.value);
@@ -87,6 +112,8 @@ const japaneseSheets = getSheets('japanese').sort(sortByArtist);
 
       filterRows(val, gameSheets, 'game');
       filterRows(val, japaneseSheets, 'japanese');
+      filterRows(val, vocaloidSheets, 'vocaloid');
+      filterRows(val, otherSheets, 'other');
     }
 
     function filterRows(val, sheets, tableId) {

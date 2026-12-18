@@ -209,7 +209,7 @@ export const japaneseSheets: Sheet[] = [
           'https://assets.woodencube.cc/Keina%20Suda%20-%20Charles%20%E3%82%B7%E3%83%A3%E3%83%AB%E3%83%AB%20-%20THE%20FIRST%20TAKE.pdf',
       },
     ],
-    tags: ['VOCALOID'],
+    tags: ['Vocaloid'],
     category: 'japanese',
   },
   {
@@ -831,9 +831,9 @@ export const japaneseSheets: Sheet[] = [
   {
     id: 'jp-0043',
     title: 'Hishoku no Sora',
-    titleOther: 'Mami Kawada',
-    artist: '川田まみ',
-    artistOther: '',
+    titleOther: '',
+    artist: 'Mami Kawada',
+    artistOther: '川田まみ',
     arrangements: [
       {
         id: 'Bass',

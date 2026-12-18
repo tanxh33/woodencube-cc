@@ -11,8 +11,7 @@ export const gameSheets: Sheet[] = [
       {
         id: 'Bass',
         dateModified: '2025-12-25',
-        pdfUrl:
-          'https://assets.woodencube.cc/Dolphin%20Shoals-Electric_Bass.pdf',
+        pdfUrl: 'https://assets.woodencube.cc/Dolphin%20Shoals-Electric_Bass.pdf',
       },
       {
         id: 'Saxophone (C), Bass',
@@ -34,8 +33,7 @@ export const gameSheets: Sheet[] = [
       {
         id: 'Keys',
         dateModified: '2019-01-28',
-        pdfUrl:
-          'https://assets.woodencube.cc/Battle!%20(Frontier%20Brain)%20(Hoenn).pdf',
+        pdfUrl: 'https://assets.woodencube.cc/Battle!%20(Frontier%20Brain)%20(Hoenn).pdf',
         isLatest: true,
       },
     ],
@@ -82,8 +80,7 @@ export const gameSheets: Sheet[] = [
       {
         id: 'Keys, Bass, Strings',
         dateModified: '2026-01-24',
-        pdfUrl:
-          'https://assets.woodencube.cc/Persona%203%20Reload%20-%20Color%20Your%20Night.pdf',
+        pdfUrl: 'https://assets.woodencube.cc/Persona%203%20Reload%20-%20Color%20Your%20Night.pdf',
       },
     ],
     tags: ['Persona'],
@@ -104,6 +101,22 @@ export const gameSheets: Sheet[] = [
       },
     ],
     tags: ['Nintendo', 'Pokemon HGSS', 'Kanto'],
+    category: 'game',
+  },
+  {
+    id: 'game-0006',
+    title: 'Maple Story - Leafre',
+    titleOther: '',
+    artist: 'Studio EIM',
+    artistOther: '',
+    arrangements: [
+      {
+        id: 'Bass',
+        dateModified: '2026-12-18',
+        pdfUrl: 'https://assets.woodencube.cc/Leafre-Electric_Bass.pdf',
+      },
+    ],
+    tags: ['Maple Story'],
     category: 'game',
   },
 ];
