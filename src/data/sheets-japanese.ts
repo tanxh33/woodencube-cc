@@ -16,7 +16,7 @@ export const japaneseSheets: Sheet[] = [
         isLatest: true,
       },
     ],
-    tags: ['Anime', 'One Piece'],
+    tags: ['J-Pop', 'Rock', 'Anime', 'One Piece'],
     category: 'japanese',
   },
   {
@@ -33,7 +33,7 @@ export const japaneseSheets: Sheet[] = [
         isLatest: true,
       },
     ],
-    tags: ['Anime', 'Fate/stay night'],
+    tags: ['J-Pop', 'Anime', 'Fate/stay night'],
     category: 'japanese',
   },
   {
@@ -515,6 +515,409 @@ export const japaneseSheets: Sheet[] = [
       },
     ],
     tags: ['Pop rock', 'Anime', 'Bleach'],
+    category: 'japanese',
+  },
+  {
+    id: 'jp-0028',
+    title: 'MILABO',
+    titleOther: '',
+    artist: 'ZUTOMAYO',
+    artistOther: 'ずっと真夜中でいいのに。',
+    arrangements: [
+      {
+        id: 'Keys (Partial)',
+        dateModified: '2026-08-21',
+        pdfUrl: 'https://assets.woodencube.cc/ZUTOMAYO%20-%20MILABO-Keys.pdf',
+      },
+    ],
+    tags: ['J-Pop'],
+    category: 'japanese',
+  },
+  {
+    id: 'jp-0029',
+    title: 'MIRROR TUNE',
+    titleOther: 'ミラーチューン',
+    artist: 'ZUTOMAYO',
+    artistOther: 'ずっと真夜中でいいのに。',
+    arrangements: [
+      {
+        id: 'Bass',
+        dateModified: '2026-12-06',
+        pdfUrl: 'https://assets.woodencube.cc/ZUTOMAYO%20-%20MIRROR%20TUNE-Electric_Bass.pdf',
+        isLatest: true,
+      },
+      {
+        id: 'Keys',
+        dateModified: '2026-10-31',
+        pdfUrl: 'https://assets.woodencube.cc/ZUTOMAYO%20-%20MIRROR%20TUNE-Keyboard.pdf',
+      },
+    ],
+    tags: ['J-Pop', 'Alt rock'],
+    category: 'japanese',
+  },
+  {
+    id: 'jp-0030',
+    title: 'SHADE',
+    titleOther: 'シェードの埃は延長',
+    artist: 'ZUTOMAYO',
+    artistOther: 'ずっと真夜中でいいのに。',
+    arrangements: [
+      {
+        id: 'Bass',
+        dateModified: '2026-09-25',
+        pdfUrl: 'https://assets.woodencube.cc/ZUTOMAYO%20-%20SHADE-Electric_Bass.pdf',
+        isLatest: true,
+      },
+      {
+        id: 'Keys',
+        dateModified: '2026-09-25',
+        pdfUrl: 'https://assets.woodencube.cc/ZUTOMAYO%20-%20SHADE-Keys.pdf',
+      },
+    ],
+    tags: ['J-Pop', 'Alt rock'],
+    category: 'japanese',
+  },
+  {
+    id: 'jp-0031',
+    title: 'TAIDADA',
+    titleOther: '',
+    artist: 'ZUTOMAYO',
+    artistOther: 'ずっと真夜中でいいのに。',
+    arrangements: [
+      {
+        id: 'Bass',
+        dateModified: '2026-11-21',
+        pdfUrl: 'https://assets.woodencube.cc/ZUTOMAYO%20-%20TAIDADA-Electric_Bass.pdf',
+        isLatest: true,
+      },
+      {
+        id: '5 str. Bass',
+        dateModified: '2026-11-21',
+        pdfUrl: 'https://assets.woodencube.cc/ZUTOMAYO%20-%20TAIDADA-5-str._Electric_Bass.pdf',
+      },
+    ],
+    tags: ['J-Pop', 'Anime', 'Dandadan'],
+    category: 'japanese',
+  },
+  {
+    id: 'jp-0032',
+    title: 'Kansaete Kuyashiiwa',
+    titleOther: '勘冴えて悔しいわ',
+    artist: 'ZUTOMAYO',
+    artistOther: 'ずっと真夜中でいいのに。',
+    arrangements: [
+      {
+        id: 'Bass',
+        dateModified: '2026-09-12',
+        pdfUrl:
+          'https://assets.woodencube.cc/ZUTOMAYO%20-%20%E5%8B%98%E5%86%B4%E3%81%88%E3%81%A6%E6%82%94%E3%81%97%E3%81%84%E3%82%8F-Electric_Bass.pdf',
+      },
+    ],
+    tags: ['J-Pop', 'Alt rock'],
+    category: 'japanese',
+  },
+  {
+    id: 'jp-0033',
+    title: 'Byoushin wo Kamu',
+    titleOther: '秒針を嚙む',
+    artist: 'ZUTOMAYO',
+    artistOther: 'ずっと真夜中でいいのに。',
+    arrangements: [
+      {
+        id: 'Keys',
+        dateModified: '2026-08-05',
+        pdfUrl:
+          'https://assets.woodencube.cc/ZUTOMAYO%20-%20%E7%A7%92%E9%87%9D%E3%82%92%E5%9A%99%E3%82%80-Piano.pdf',
+      },
+    ],
+    tags: ['J-Pop', 'Alt rock'],
+    category: 'japanese',
+  },
+
+  {
+    id: 'jp-0034',
+    title: 'Mezase Pokémon Master',
+    titleOther: 'めざせポケモンマスター',
+    artist: 'Rika Matsumoto',
+    artistOther: '松本梨香',
+    arrangements: [
+      {
+        id: 'Bass',
+        dateModified: '2026-05-20',
+        pdfUrl:
+          'https://assets.woodencube.cc/%E3%82%81%E3%81%96%E3%81%9B%E3%83%9D%E3%82%B1%E3%83%A2%E3%83%B3%E3%83%9E%E3%82%B9%E3%82%BF%E3%83%BC.pdf',
+      },
+    ],
+    tags: ['J-Pop', 'Anime', 'Pokemon'],
+    category: 'japanese',
+  },
+  {
+    id: 'jp-0035',
+    title: 'Make-up Shadow',
+    titleOther: '',
+    artist: 'Yorushika',
+    artistOther: 'ヨルシカ',
+    arrangements: [
+      {
+        id: 'Bass',
+        dateModified: '2026-10-06',
+        pdfUrl:
+          'https://assets.woodencube.cc/%E3%83%A8%E3%83%AB%E3%82%B7%E3%82%AB%20-%20Make-up%20Shadow-Electric_Bass.pdf',
+      },
+      {
+        id: 'Keys',
+        dateModified: '2026-10-06',
+        pdfUrl:
+          'https://assets.woodencube.cc/%E3%83%A8%E3%83%AB%E3%82%B7%E3%82%AB%20-%20Make-up%20Shadow-Keyboard.pdf',
+        isLatest: true,
+      },
+    ],
+    tags: ['J-Pop'],
+    category: 'japanese',
+  },
+  {
+    id: 'jp-0036',
+    title: "That's Why I Gave Up on Music",
+    titleOther: 'だから僕は音楽を辞めた',
+    artist: 'Yorushika',
+    artistOther: 'ヨルシカ',
+    arrangements: [
+      {
+        id: 'Bass',
+        dateModified: '2026-09-23',
+        pdfUrl:
+          'https://assets.woodencube.cc/%E3%83%A8%E3%83%AB%E3%82%B7%E3%82%AB%20-%20%E3%81%A0%E3%81%8B%E3%82%89%E5%83%95%E3%81%AF%E9%9F%B3%E6%A5%BD%E3%82%92%E8%BE%9E%E3%82%81%E3%81%9F-Electric_Bass.pdf',
+      },
+      {
+        id: 'Piano',
+        dateModified: '2026-09-23',
+        pdfUrl:
+          'https://assets.woodencube.cc/%E3%83%A8%E3%83%AB%E3%82%B7%E3%82%AB%20-%20%E3%81%A0%E3%81%8B%E3%82%89%E5%83%95%E3%81%AF%E9%9F%B3%E6%A5%BD%E3%82%92%E8%BE%9E%E3%82%81%E3%81%9F-Piano.pdf',
+        isLatest: true,
+      },
+    ],
+    tags: ['J-Pop', 'Rock'],
+    category: 'japanese',
+  },
+  {
+    id: 'jp-0037',
+    title: 'Plover',
+    titleOther: '千鳥',
+    artist: 'Yorushika',
+    artistOther: 'ヨルシカ',
+    arrangements: [
+      {
+        id: 'Keys (Partial)',
+        dateModified: '2026-10-17',
+        pdfUrl:
+          'https://assets.woodencube.cc/%E3%83%A8%E3%83%AB%E3%82%B7%E3%82%AB%20-%20%E5%8D%83%E9%B3%A5%20-%20Plover-Piano.pdf',
+      },
+    ],
+    tags: ['J-Pop'],
+    category: 'japanese',
+  },
+  {
+    id: 'jp-0038',
+    title: 'Spring Thief',
+    titleOther: '春泥棒',
+    artist: 'Yorushika',
+    artistOther: 'ヨルシカ',
+    arrangements: [
+      {
+        id: 'Bass',
+        dateModified: '2026-07-12',
+        pdfUrl:
+          'https://assets.woodencube.cc/%E3%83%A8%E3%83%AB%E3%82%B7%E3%82%AB%20-%20%E6%98%A5%E6%B3%A5%E6%A3%92-Electric_Bass.pdf',
+      },
+      {
+        id: 'Keys',
+        dateModified: '2026-07-12',
+        pdfUrl:
+          'https://assets.woodencube.cc/%E3%83%A8%E3%83%AB%E3%82%B7%E3%82%AB%20-%20%E6%98%A5%E6%B3%A5%E6%A3%92-Keys.pdf',
+        isLatest: true,
+      },
+      {
+        id: 'Keys (RH only)',
+        dateModified: '2026-07-08',
+        pdfUrl:
+          'https://assets.woodencube.cc/%E3%83%A8%E3%83%AB%E3%82%B7%E3%82%AB%20-%20%E6%98%A5%E6%B3%A5%E6%A3%92-Piano.pdf',
+      },
+    ],
+    tags: ['J-Pop'],
+    category: 'japanese',
+  },
+  {
+    id: 'jp-0039',
+    title: 'Semi-Transparent Boy',
+    titleOther: '準透明少年',
+    artist: 'Yorushika',
+    artistOther: 'ヨルシカ',
+    arrangements: [
+      {
+        id: 'Bass',
+        dateModified: '2026-06-20',
+        pdfUrl:
+          'https://assets.woodencube.cc/%E3%83%A8%E3%83%AB%E3%82%B7%E3%82%AB%20-%20%E6%BA%96%E9%80%8F%E6%98%8E%E5%B0%91%E5%B9%B4-Electric_Bass.pdf',
+      },
+    ],
+    tags: ['J-Pop'],
+    category: 'japanese',
+  },
+  {
+    id: 'jp-0040',
+    title: 'Martian',
+    titleOther: '火星人',
+    artist: 'Yorushika',
+    artistOther: 'ヨルシカ',
+    arrangements: [
+      {
+        id: 'Bass w/ Tabs',
+        dateModified: '2026-12-18',
+        pdfUrl:
+          'https://assets.woodencube.cc/%E3%83%A8%E3%83%AB%E3%82%B7%E3%82%AB%20-%20%E7%81%AB%E6%98%9F%E4%BA%BA-Electric_Bass.pdf',
+      },
+      {
+        id: 'Piano',
+        dateModified: '2026-12-18',
+        pdfUrl:
+          'https://assets.woodencube.cc/%E3%83%A8%E3%83%AB%E3%82%B7%E3%82%AB%20-%20%E7%81%AB%E6%98%9F%E4%BA%BA-Piano.pdf',
+        isLatest: true,
+      },
+    ],
+    tags: ['J-Pop', 'Swing'],
+    category: 'japanese',
+  },
+  {
+    id: 'jp-0041',
+    title: 'We Are!',
+    titleOther: 'ウィーアー！',
+    artist: 'Hiroshi Kitadani',
+    artistOther: '北谷 洋',
+    arrangements: [
+      {
+        id: 'Accompaniment',
+        dateModified: '2026-05-20',
+        pdfUrl:
+          'https://assets.woodencube.cc/%E5%8C%97%E8%B0%B7%20%E6%B4%8B%20-%20We%20Are!-Accompaniment.pdf',
+      },
+    ],
+    tags: ['J-Pop', 'Anime', 'One Piece'],
+    category: 'japanese',
+  },
+  {
+    id: 'jp-0042',
+    title: 'Butter-Fly',
+    titleOther: '',
+    artist: 'Koji Wada',
+    artistOther: '和田光司',
+    arrangements: [
+      {
+        id: 'Bass',
+        dateModified: '2026-05-20',
+        pdfUrl:
+          'https://assets.woodencube.cc/%E5%92%8C%E7%94%B0%E5%85%89%E5%8F%B8%20-%20Butter-Fly-Electric_Bass.pdf',
+        isLatest: true,
+      },
+      {
+        id: 'Accompaniment',
+        dateModified: '2026-05-20',
+        pdfUrl:
+          'https://assets.woodencube.cc/%E5%92%8C%E7%94%B0%E5%85%89%E5%8F%B8%20-%20Butter-Fly-Accompaniment.pdf',
+      },
+    ],
+    tags: ['J-Pop', 'Anime', 'Digimon'],
+    category: 'japanese',
+  },
+  {
+    id: 'jp-0043',
+    title: 'Hishoku no Sora',
+    titleOther: 'Mami Kawada',
+    artist: '川田まみ',
+    artistOther: '',
+    arrangements: [
+      {
+        id: 'Bass',
+        dateModified: '2026-07-04',
+        pdfUrl:
+          'https://assets.woodencube.cc/%E5%B7%9D%E7%94%B0%E3%81%BE%E3%81%BF%20-%20%E7%B7%8B%E8%89%B2%E3%81%AE%E7%A9%BA-Electric_Bass.pdf',
+      },
+    ],
+    tags: ['J-Pop', 'Anime', 'Shakugan no Shana'],
+    category: 'japanese',
+  },
+  {
+    id: 'jp-0044',
+    title: 'CHA-LA HEAD-CHA-LA',
+    titleOther: '',
+    artist: 'Hironobu Kageyama',
+    artistOther: '影山ヒロノブ',
+    arrangements: [
+      {
+        id: 'Bass',
+        dateModified: '2026-10-06',
+        pdfUrl:
+          'https://assets.woodencube.cc/%E5%BD%B1%E5%B1%B1%20%E3%83%92%E3%83%AD%E3%83%8E%E3%83%96%20-%20Cha-La%20Head-Cha-La%20(Dragonball%20Z)-Electric_Bass.pdf',
+      },
+      {
+        id: 'Keys',
+        dateModified: '2026-10-06',
+        pdfUrl:
+          'https://assets.woodencube.cc/%E5%BD%B1%E5%B1%B1%20%E3%83%92%E3%83%AD%E3%83%8E%E3%83%96%20-%20Cha-La%20Head-Cha-La%20(Dragonball%20Z)-Keyboard.pdf',
+        isLatest: true,
+      },
+    ],
+    tags: ['J-Pop', 'Anime', 'Dragon Ball Z'],
+    category: 'japanese',
+  },
+  {
+    id: 'jp-0045',
+    title: 'NO, Thank You!',
+    titleOther: '',
+    artist: 'Houkago Tea Time',
+    artistOther: '放課後ティータイム',
+    arrangements: [
+      {
+        id: 'Bass',
+        dateModified: '2026-07-05',
+        pdfUrl:
+          'https://assets.woodencube.cc/%E6%94%BE%E8%AA%B2%E5%BE%8C%E3%83%86%E3%82%A3%E3%83%BC%E3%82%BF%E3%82%A4%E3%83%A0%20-%20NO%2C%20Thank%20You!-Electric_Bass.pdf',
+      },
+    ],
+    tags: ['J-Pop', 'Anime', 'K-ON!'],
+    category: 'japanese',
+  },
+  {
+    id: 'jp-0046',
+    title: 'Guitar, Loneliness, and Blue Planet',
+    titleOther: 'ギターと孤独と蒼い惑星',
+    artist: 'Kessoku Band',
+    artistOther: '結束バンド',
+    arrangements: [
+      {
+        id: 'Bass',
+        dateModified: '2026-12-06',
+        pdfUrl:
+          'https://assets.woodencube.cc/%E7%B5%90%E6%9D%9F%E3%83%90%E3%83%B3%E3%83%89%20-%20%E3%82%AE%E3%82%BF%E3%83%BC%E3%81%A8%E5%AD%A4%E7%8B%AC%E3%81%A8%E8%92%BC%E3%81%84%E6%83%91%E6%98%9F-Electric_Bass.pdf',
+      },
+    ],
+    tags: ['J-Pop', 'Rock', 'Anime', 'Bocchi the Rock!'],
+    category: 'japanese',
+  },
+  {
+    id: 'jp-0047',
+    title: 'Wonderful Life',
+    titleOther: '',
+    artist: 'Mikio Sakai',
+    artistOther: '酒井ミキオ',
+    arrangements: [
+      {
+        id: 'Bass w/ Tabs',
+        dateModified: '2026-05-20',
+        pdfUrl:
+          'https://assets.woodencube.cc/%E9%85%92%E4%BA%95%E3%83%9F%E3%82%AD%E3%82%AA%20-%20Wonderful%20Life-Electric_Bass.pdf',
+      },
+    ],
+    tags: ['J-Pop', 'Anime', 'Planetes'],
     category: 'japanese',
   },
 ];
