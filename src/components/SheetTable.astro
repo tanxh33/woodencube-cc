@@ -103,6 +103,10 @@ const { class: className, id, caption, sheets, initialSortColumn } = Astro.props
       white-space: pre-line;
       vertical-align: text-top;
     }
+
+    td:last-child {
+      font-size: 0.8em;
+    }
   }
 
   @container (width < 600px) {
