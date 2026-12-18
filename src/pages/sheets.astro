@@ -1,0 +1,152 @@
+---
+import SheetTable from '../components/SheetTable.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getSheets } from '../lib/sheets';
+import type { Sheet } from '../types/sheets';
+
+const pageTitle: string = 'Sheets';
+
+const collator = new Intl.Collator(undefined, {
+  numeric: true,
+  sensitivity: 'base',
+});
+
+const sortByTitle: (a: Sheet, b: Sheet) => number = (a, b) => collator.compare(a.title, b.title);
+const sortByArtist: (a: Sheet, b: Sheet) => number = (a, b) =>
+  collator.compare(a.artist, b.artist) || collator.compare(a.title, b.title);
+
+const gameSheets = getSheets('game').sort(sortByTitle);
+const japaneseSheets = getSheets('japanese').sort(sortByArtist);
+const vocaloidSheets = getSheets('vocaloid').sort(sortByArtist);
+const otherSheets = getSheets('other').sort(sortByArtist);
+---
+
+<style>
+  .search-container {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    gap: 5px;
+    container-type: inline-size;
+  }
+  .search-container label {
+    font-weight: bold;
+  }
+  .search-container input {
+    font-family: inherit;
+    min-width: 50ch;
+    padding: 5px;
+    border: 2px solid black;
+  }
+
+  @container (width < 600px) {
+    .search-container input {
+      min-width: 100%;
+    }
+  }
+</style>
+
+<BaseLayout pageTitle={pageTitle}>
+  <p class="mb-md">It's sheet music.</p>
+
+  <ul class="mb-md">
+    <li>
+      <a href="#japanese-sheets">Japanese ({japaneseSheets.length})</a>
+    </li>
+    <li>
+      <a href="#vocaloid-sheets">Vocaloid ({vocaloidSheets.length})</a>
+    </li>
+    <li>
+      <a href="#game-sheets">Video Game ({gameSheets.length})</a>
+    </li>
+    <li>
+      <a href="#other-sheets">Others ({otherSheets.length})</a>
+    </li>
+  </ul>
+
+  <div class="search-container mb-md">
+    <label for="search">Search</label>
+    <input id="search" type="text" autocomplete="off" />
+  </div>
+
+  <h2 id="japanese-sheets" class="mb-sm">
+    Japanese Sheets
+  </h2>
+  <SheetTable
+    id="japanese"
+    caption="Japanese Sheets"
+    sheets={japaneseSheets}
+    initialSortColumn="artist"
+    class="mb-lg"
+  />
+
+  <h2 id="vocaloid-sheets" class="mb-sm">
+    Vocaloid Sheets
+  </h2>
+  <SheetTable
+    id="vocaloid"
+    caption="Vocaloid Sheets"
+    sheets={vocaloidSheets}
+    initialSortColumn="artist"
+    class="mb-lg"
+  />
+
+  <h2 id="game-sheets" class="mb-sm">
+    Video Game Sheets
+  </h2>
+  <SheetTable id="game" caption="Video Game Sheets" sheets={gameSheets} class="mb-lg" />
+
+  <h2 id="other-sheets" class="mb-sm">
+    Other Sheets
+  </h2>
+  <SheetTable id="other" caption="Other Sheets" sheets={otherSheets} initialSortColumn="artist" />
+
+  <script define:vars={{ gameSheets, japaneseSheets, vocaloidSheets, otherSheets }}>
+    const searchInput = document.getElementById('search');
+    searchInput.addEventListener('input', (event) => {
+      onSearchInput(event.target.value);
+    });
+
+    function onSearchInput(value) {
+      const val = value.toLocaleLowerCase();
+
+      filterRows(val, gameSheets, 'game');
+      filterRows(val, japaneseSheets, 'japanese');
+      filterRows(val, vocaloidSheets, 'vocaloid');
+      filterRows(val, otherSheets, 'other');
+    }
+
+    function filterRows(val, sheets, tableId) {
+      let hasResults = false;
+
+      sheets.forEach((sheet) => {
+        const row = document.querySelector(`#${tableId} tr[data-id="${sheet.id}"]`);
+        if (row) {
+          const fields = [
+            sheet.title,
+            sheet.titleOther,
+            sheet.artist,
+            sheet.artistOther,
+            sheet.arrangements.map((arr) => arr.id).join(' '),
+            sheet.arrangements.find((arr) => arr.isLatest)?.dateModified ||
+              sheet.arrangements[0].dateModified,
+            sheet.tags.join(', '),
+          ];
+          if (fields.some((field) => field?.toLocaleLowerCase().includes(val))) {
+            row.classList.remove('hidden');
+            hasResults = true;
+          } else {
+            row.classList.add('hidden');
+          }
+        }
+      });
+
+      const noResultsRow = document.querySelector(`#${tableId} .no-results`);
+      if (!hasResults) {
+        noResultsRow.classList.remove('hidden');
+      } else {
+        noResultsRow.classList.add('hidden');
+      }
+    }
+  </script>
+</BaseLayout>

@@ -1,0 +1,70 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout pageTitle="MRT Singapore">
+  <article>
+    <p class="subheader mb-md">Initial post 2020-01-30</p>
+    <p>
+      This is a map I made to see the actual layouts of train tracks in
+      Singapore. It follows the path of the lines as accurately as I could tell
+      without actual location data. All map objects were manually created using
+      the Maps browser interface.
+    </p>
+    <p>
+      Since the original post, I also updated it with some speculations for
+      possible future lines to pretend being an amateur urban planner and
+      because it was quite fun to imagine what the future could be like. This
+      was after being inspired by{' '}
+      <a
+        href="https://www.reddit.com/r/singapore/comments/shrl8t/i_was_bored_so_i_created_a_map_of_all_the_current/"
+        target="_blank"
+      >
+        this Reddit post
+      </a>
+      .
+    </p>
+
+    <iframe
+      class="mb-md"
+      src="https://www.google.com/maps/d/u/0/embed?mid=1YMHbvKhRjFUyYUZ7VpOiQSUZLmGb3xWe&ehbc=2E312F"
+      width="640"
+      height="480"
+    ></iframe>
+
+    <h3 class="mb-sm">References:</h3>
+    <ul>
+      <li>
+        <a href="https://www.google.com/maps/" target="_blank">
+          Google Maps
+        </a>{' '}
+        (use "Transit" layer)
+      </li>
+      <li>
+        <a href="https://www.streetdirectory.com/" target="_blank">
+          Street Directory
+        </a>
+      </li>
+      <li>
+        <a href="https://www.openrailwaymap.org/" target="_blank">
+          OpenRailwayMap
+        </a>
+      </li>
+      <li>
+        <a href="https://landtransportguru.net/" target="_blank">
+          Land Transport Guru
+        </a>
+      </li>
+      <li>
+        <a href="https://www.sgtrains.com/" target="_blank">
+          SG Trains
+        </a>
+      </li>
+      <li>
+        <a href="https://www.lta.gov.sg/" target="_blank">
+          LTA (various press releases and PDFs of station alignments)
+        </a>
+      </li>
+    </ul>
+  </article>
+</BaseLayout>

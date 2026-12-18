@@ -1,0 +1,83 @@
+html {
+  font-family: 'Jetbrains Mono', 'monospace';
+  font-optical-sizing: auto;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-margin: 50px;
+}
+
+body {
+  background-color: var(--surface-color);
+}
+
+main {
+  padding: 40px 20px;
+  margin: 0 auto;
+  max-width: 1200px;
+}
+
+h1,
+h2,
+p,
+label {
+  color: var(--text-primary);
+}
+
+ul {
+  padding-inline-start: 20px;
+  list-style-type: square;
+}
+
+li {
+  line-height: 1.5;
+}
+
+a {
+  color: var(--accent-text);
+  font-weight: bold;
+}
+
+a:hover {
+  text-decoration: none;
+  color: var(--accent-hover);
+}
+
+a:focus-visible {
+  outline-style: dotted;
+  outline-width: 2px;
+  outline-offset: 2px;
+  color: var(--accent-hover);
+}
+
+.lang-cjk {
+  font-family: 'Klee One', 'cursive';
+  font-size: 1.1em;
+}
+
+.font-bold {
+  font-weight: bold;
+}
+
+.mb-sm {
+  margin-bottom: 10px;
+}
+.mb-md {
+  margin-bottom: 20px;
+}
+.mb-lg {
+  margin-bottom: 40px;
+}
+
+.visually-hidden:not(:focus):not(:active) {
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  height: 1px;
+  overflow: hidden;
+  position: absolute;
+  white-space: nowrap;
+  width: 1px;
+}

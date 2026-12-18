@@ -1,0 +1,146 @@
+---
+// TODO: Different SheetTable for each categories
+// TODO: Mobile sort
+// TODO: Colour theme switcher
+// TODO: More icons
+// TODO: Headings with anchor link
+
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getSheets } from '../lib/sheets';
+import type { Sheet } from '../types/sheets';
+
+type FlatArrangement = {
+  title: string;
+  titleOther: string;
+  artist: string;
+  artistOther: string;
+  arrangementId: string;
+  dateModified: string;
+  pdfUrl: string;
+};
+
+const sheets: Sheet[] = await getSheets();
+
+const flatArrangements: FlatArrangement[] = [];
+
+sheets.forEach((sheet) => {
+  sheet.arrangements.forEach((arrangement) => {
+    flatArrangements.push({
+      title: sheet.title,
+      titleOther: sheet.titleOther,
+      artist: sheet.artist,
+      artistOther: sheet.artistOther,
+      arrangementId: arrangement.id,
+      dateModified: arrangement.dateModified,
+      pdfUrl: arrangement.pdfUrl,
+    });
+  });
+});
+
+const latestArrangements = flatArrangements
+  .sort((a, b) => Date.parse(b.dateModified) - Date.parse(a.dateModified))
+  .slice(0, 5);
+
+const allPosts = [
+  {
+    title: 'MRT Singapore',
+    date: '2020-01-30',
+    url: '/posts/20200130-mrt',
+    preview: 'My MRT map',
+  },
+];
+---
+
+<style>
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+  }
+
+  section {
+    padding: 20px;
+    height: fit-content;
+    border: 2px solid var(--text-primary);
+    border-radius: 10px;
+    corner-shape: bevel;
+  }
+
+  .post-item {
+    padding: 10px 0;
+  }
+
+  .sheet-item {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 10px 0;
+    border-top: 2px dashed var(--text-primary);
+  }
+  .sheet-item:first-child {
+    border-top: 1px solid var(--text-primary);
+  }
+  .sheet-item:last-child {
+    padding-bottom: 0;
+  }
+  .sheet-item a {
+    font-weight: bold;
+    font-size: 1.1em;
+  }
+
+  @media (max-width: 600px) {
+    .grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<BaseLayout pageTitle="wooden cube">
+  <div class="grid">
+    <section>
+      <h2 class="mb-md">
+        <a href="/sheets">Sheet Music</a>
+      </h2>
+
+      <h3>Latest</h3>
+      <ol>
+        {latestArrangements.map((arrangement: FlatArrangement) => (
+          <li class="sheet-item">
+            <span>
+              <a href={arrangement.pdfUrl} target="_blank">
+                {arrangement.title}
+                {arrangement.titleOther && (
+                  <>
+                    {' '}
+                    <span class="lang-cjk">{arrangement.titleOther}</span>
+                  </>
+                )}
+              </a>
+            </span>
+            <span>
+              {arrangement.artist}
+              {arrangement.artistOther && (
+                <>
+                  {' '}
+                  <span class="lang-cjk">{arrangement.artistOther}</span>
+                </>
+              )}
+            </span>
+            <span>{arrangement.arrangementId}</span>
+            <span style="color: #444">{arrangement.dateModified}</span>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section>
+      <h2 class="h2-md">Posts</h2>
+      {allPosts.map((post: any) => (
+        <div class="post-item">
+          <a href={post.url}>{post.title}</a> - {post.date}
+          <p>{post.preview}</p>
+        </div>
+      ))}
+    </section>
+  </div>
+</BaseLayout>

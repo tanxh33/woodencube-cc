@@ -1,0 +1,68 @@
+---
+import { Image } from 'astro:assets';
+import logoImage from '../assets/icons/woodocube-logo.svg';
+import Icons from '../components/Icons.astro';
+import Navigation from '../components/Navigation.astro';
+import '../styles/colours.css';
+import '../styles/global.css';
+
+let pageTitle: string = 'wooden cube';
+if (Astro.props.pageTitle) {
+  pageTitle =
+    Astro.props.pageTitle === 'wooden cube'
+      ? Astro.props.pageTitle
+      : Astro.props.pageTitle + ' | wooden cube';
+}
+const heading = Astro.props.pageTitle;
+---
+
+<style>
+  .main-heading {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+</style>
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="description"
+      content="Sheet music by woodencube. Mostly Japanese songs and video game music, for bass guitar."
+    />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="preload"
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Klee+One:wght@400;600&display=swap"
+      as="style"
+      onload="this.onload=null;this.rel='stylesheet'"
+    />
+    <noscript>
+      <link
+        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Klee+One:wght@400;600&display=swap"
+        rel="stylesheet"
+      />
+    </noscript>
+    <meta name="viewport" content="width=device-width" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{pageTitle}</title>
+  </head>
+  <body>
+    <Navigation />
+
+    <main>
+      {heading && (
+        <div class="main-heading mb-lg">
+          <h1>{heading}</h1>
+          <Image src={logoImage} alt="Logo" width={50} height={50} />
+        </div>
+      )}
+      <slot />
+    </main>
+    <Icons />
+  </body>
+</html>

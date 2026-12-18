@@ -1,0 +1,44 @@
+---
+import { Image } from 'astro:assets';
+---
+
+<style>
+  nav {
+    background-color: var(--accent-color);
+    position: sticky;
+    top: 0;
+    z-index: 1;
+  }
+
+  .wrapper {
+    padding: 0 20px;
+    display: flex;
+    gap: 20px;
+    margin: 0 auto;
+    max-width: 1160px;
+  }
+
+  nav a {
+    padding: 10px;
+    color: var(--accent-contrast);
+    text-decoration: none;
+  }
+
+  nav a:hover {
+    text-decoration: underline;
+    background-color: var(--accent-hover);
+  }
+
+  nav a:focus-visible {
+    outline-offset: -2px;
+    outline-color: initial;
+  }
+</style>
+
+<nav>
+  <div class="wrapper">
+    <Image src="/favicon.svg" alt="Logo" width={40} height={40} />
+    <a href="/">Home</a>
+    <a href="/sheets/">Sheets</a>
+  </div>
+</nav>
