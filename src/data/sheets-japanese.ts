@@ -922,7 +922,7 @@ export const japaneseSheets: Sheet[] = [
   },
   {
     id: 'jp-0048',
-    title: 'After',
+    title: 'After Dark',
     titleOther: 'アフターダーク',
     artist: 'ASIAN KUNG-FU GENERATION',
     artistOther: '',
