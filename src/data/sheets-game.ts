@@ -113,7 +113,23 @@ export const gameSheets: Sheet[] = [
       {
         id: 'Bass',
         dateModified: '2026-12-18',
-        pdfUrl: 'https://assets.woodencube.cc/Leafre-Electric_Bass.pdf',
+        pdfUrl: 'https://assets.woodencube.cc/MapleStory%20-%20Leafre-Electric_Bass.pdf',
+      },
+    ],
+    tags: ['Maple Story'],
+    category: 'game',
+  },
+  {
+    id: 'game-0007',
+    title: 'Maple Story - Go Shanghai',
+    titleOther: '',
+    artist: 'Studio EIM',
+    artistOther: '',
+    arrangements: [
+      {
+        id: 'Bass',
+        dateModified: '2026-12-19',
+        pdfUrl: 'https://assets.woodencube.cc/MapleStory%20-%20Go%20Shanghai-Electric_Bass.pdf',
       },
     ],
     tags: ['Maple Story'],

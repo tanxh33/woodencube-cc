@@ -920,4 +920,38 @@ export const japaneseSheets: Sheet[] = [
     tags: ['J-Pop', 'Anime', 'Planetes'],
     category: 'japanese',
   },
+  {
+    id: 'jp-0048',
+    title: 'After',
+    titleOther: 'アフターダーク',
+    artist: 'ASIAN KUNG-FU GENERATION',
+    artistOther: '',
+    arrangements: [
+      {
+        id: 'Bass',
+        dateModified: '2026-12-19',
+        pdfUrl:
+          'https://assets.woodencube.cc/ASIAN%20KUNG-FU%20GENERATION%20-%20After%20Dark-Electric_Bass.pdf',
+      },
+    ],
+    tags: ['Indie rock', 'Anime', 'Bleach'],
+    category: 'japanese',
+  },
+  {
+    id: 'jp-0049',
+    title: 'My Love Is A Stapler',
+    titleOther: 'わたしの恋はホッチキス',
+    artist: 'Houkago Tea Time',
+    artistOther: '放課後ティータイム',
+    arrangements: [
+      {
+        id: 'Bass',
+        dateModified: '2026-12-24',
+        pdfUrl:
+          'https://assets.woodencube.cc/%E6%94%BE%E8%AA%B2%E5%BE%8C%E3%83%86%E3%82%A3%E3%83%BC%E3%82%BF%E3%82%A4%E3%83%A0%20-%20%E3%82%8F%E3%81%9F%E3%81%97%E3%81%AE%E6%81%8B%E3%81%AF%E3%83%9B%E3%83%83%E3%83%81%E3%82%AD%E3%82%B9-Electric_Bass.pdf',
+      },
+    ],
+    tags: ['J-Pop', 'Anime', 'K-ON!'],
+    category: 'japanese',
+  },
 ];
