@@ -8,6 +8,11 @@ import { Image } from 'astro:assets';
     position: sticky;
     top: 0;
     z-index: 1;
+    view-transition-name: navigation;
+  }
+
+  ::view-transition-group(navigation) {
+    z-index: 1;
   }
 
   .wrapper {

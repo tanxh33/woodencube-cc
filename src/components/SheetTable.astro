@@ -104,6 +104,7 @@ const { class: className, id, caption, sheets, initialSortColumn } = Astro.props
       vertical-align: text-top;
     }
 
+    /* Tags column */
     td:last-child {
       font-size: 0.8em;
     }
@@ -165,7 +166,7 @@ const { class: className, id, caption, sheets, initialSortColumn } = Astro.props
   }
 
   /* Row sorting animation */
-  tbody tr {
+  table.is-view-transitioning tbody tr {
     view-transition-name: match-element;
   }
 
@@ -388,9 +389,18 @@ const { class: className, id, caption, sheets, initialSortColumn } = Astro.props
   }
 
   function reorderWithTransition(container, orderedRows) {
-    document.startViewTransition(() => {
+    // Scope the view-transition to only one table at a time.
+    const table = container.closest('table');
+    table.classList.add('is-view-transitioning');
+
+    const transition = document.startViewTransition(() => {
       reorder(container, orderedRows);
     });
+
+    transition.finished.then(
+      () => table.classList.remove('is-view-transitioning'),
+      () => table.classList.remove('is-view-transitioning'),
+    );
   }
 
   function setInitialSort(tableElement, initialSortCol) {

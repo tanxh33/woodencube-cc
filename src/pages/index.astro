@@ -15,6 +15,7 @@ type FlatArrangement = {
   artist: string;
   artistOther: string;
   arrangementId: string;
+  tags: string;
   dateModified: string;
   pdfUrl: string;
 };
@@ -31,6 +32,7 @@ sheets.forEach((sheet) => {
       artist: sheet.artist,
       artistOther: sheet.artistOther,
       arrangementId: arrangement.id,
+      tags: sheet.tags.join(', '),
       dateModified: arrangement.dateModified,
       pdfUrl: arrangement.pdfUrl,
     });
@@ -102,7 +104,7 @@ const allPosts = [
         <a href="/sheets">Sheet Music</a>
       </h2>
 
-      <h3>Latest</h3>
+      <h3>Latest 5</h3>
       <ol>
         {latestArrangements.map((arrangement: FlatArrangement) => (
           <li class="sheet-item">
@@ -128,6 +130,9 @@ const allPosts = [
             </span>
             <span>{arrangement.arrangementId}</span>
             <span style="color: #444">{arrangement.dateModified}</span>
+            <span style="color: #444; font-size: 0.8em;">
+              <strong>Tags:</strong> {arrangement.tags}
+            </span>
           </li>
         ))}
       </ol>
