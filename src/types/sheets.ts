@@ -1,4 +1,4 @@
-export type SheetCategory = 'japanese' | 'game' | 'vocaloid' | 'other';
+export type SheetCategory = 'japanese' | 'game' | 'dppt' | 'vocaloid' | 'other';
 
 export type Sheet = {
   id: string;

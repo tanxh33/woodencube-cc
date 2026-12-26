@@ -1,3 +1,4 @@
+import { dpptSheets } from '../data/sheets-dppt.ts';
 import { gameSheets } from '../data/sheets-game.ts';
 import { japaneseSheets } from '../data/sheets-japanese.ts';
 import { otherSheets } from '../data/sheets-others.ts';
@@ -8,6 +9,8 @@ export function getSheets(category?: SheetCategory): Sheet[] {
   switch (category) {
     case 'game':
       return gameSheets;
+    case 'dppt':
+      return dpptSheets;
     case 'japanese':
       return japaneseSheets;
     case 'vocaloid':
@@ -15,6 +18,6 @@ export function getSheets(category?: SheetCategory): Sheet[] {
     case 'other':
       return otherSheets;
     default:
-      return [...gameSheets, ...japaneseSheets, ...vocaloidSheets, ...otherSheets];
+      return [...gameSheets, ...dpptSheets, ...japaneseSheets, ...vocaloidSheets, ...otherSheets];
   }
 }

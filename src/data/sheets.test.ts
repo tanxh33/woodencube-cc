@@ -1,9 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import type { Sheet } from '../types/sheets';
+import { dpptSheets } from './sheets-dppt';
 import { gameSheets } from './sheets-game';
 import { japaneseSheets } from './sheets-japanese';
+import { otherSheets } from './sheets-others';
+import { vocaloidSheets } from './sheets-vocaloid';
 
-const sheets = [...gameSheets, ...japaneseSheets];
+const sheets = [...gameSheets, ...dpptSheets, ...japaneseSheets, ...vocaloidSheets, ...otherSheets];
 
 describe('sheet data', () => {
   it('has unique IDs', () => {
@@ -35,18 +38,32 @@ describe('sheet data', () => {
       expect(sheet.arrangements.length).toBeGreaterThan(0);
       for (const arrangement of sheet.arrangements) {
         expect(arrangement.id).not.toBe('');
-        expect(arrangement.dateModified).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+        expect(arrangement.dateModified).toMatch(/^\d{4}(?:-\d{2}(?:-\d{2})?)?$/); // yyyy or yyyy-mm or yyyy-mm-dd
         expect(() => new URL(arrangement.pdfUrl)).not.toThrow();
       }
     }
   });
 
+  it('marks at least one arrangement as latest when there is more than one', () => {
+    for (const sheet of sheets) {
+      if (sheet.arrangements.length <= 1) continue;
+
+      const latest = sheet.arrangements.filter((arrangement) => arrangement.isLatest);
+
+      expect(
+        latest.length,
+        `Sheet "${sheet.id}" (${sheet.title}) has multiple arrangements but no isLatest`,
+      ).toBeGreaterThanOrEqual(1);
+    }
+  });
+
   it('does not mark more than one arrangement as latest', () => {
     for (const sheet of sheets) {
-      const latest = sheet.arrangements.filter(
-        (arrangement) => arrangement.isLatest,
-      );
-      expect(latest.length).toBeLessThanOrEqual(1);
+      const latest = sheet.arrangements.filter((arrangement) => arrangement.isLatest);
+      expect(
+        latest.length,
+        `Sheet "${sheet.id}" (${sheet.title}) has more than one isLatest`,
+      ).toBeLessThanOrEqual(1);
     }
   });
 

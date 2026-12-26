@@ -16,6 +16,7 @@ const sortByArtist: (a: Sheet, b: Sheet) => number = (a, b) =>
   collator.compare(a.artist, b.artist) || collator.compare(a.title, b.title);
 
 const gameSheets = getSheets('game').sort(sortByTitle);
+const dpptSheets = getSheets('dppt').sort(sortByTitle);
 const japaneseSheets = getSheets('japanese').sort(sortByArtist);
 const vocaloidSheets = getSheets('vocaloid').sort(sortByArtist);
 const otherSheets = getSheets('other').sort(sortByArtist);
@@ -60,6 +61,9 @@ const otherSheets = getSheets('other').sort(sortByArtist);
       <a href="#game-sheets">Video Game ({gameSheets.length})</a>
     </li>
     <li>
+      <a href="#pokemon-dppt-sheets">Pokémon Diamond & Pearl ({dpptSheets.length})</a>
+    </li>
+    <li>
       <a href="#other-sheets">Others ({otherSheets.length})</a>
     </li>
   </ul>
@@ -96,12 +100,22 @@ const otherSheets = getSheets('other').sort(sortByArtist);
   </h2>
   <SheetTable id="game" caption="Video Game Sheets" sheets={gameSheets} class="mb-lg" />
 
+  <h2 id="pokemon-dppt-sheets" class="mb-sm">
+    Pokémon Diamond & Pearl Sheets
+  </h2>
+  <SheetTable
+    id="dppt"
+    caption="Pokémon Diamond & Pearl Sheets"
+    sheets={dpptSheets}
+    class="mb-lg"
+  />
+
   <h2 id="other-sheets" class="mb-sm">
     Other Sheets
   </h2>
   <SheetTable id="other" caption="Other Sheets" sheets={otherSheets} initialSortColumn="artist" />
 
-  <script define:vars={{ gameSheets, japaneseSheets, vocaloidSheets, otherSheets }}>
+  <script define:vars={{ gameSheets, dpptSheets, japaneseSheets, vocaloidSheets, otherSheets }}>
     const searchInput = document.getElementById('search');
     searchInput.addEventListener('input', (event) => {
       onSearchInput(event.target.value);
@@ -111,6 +125,7 @@ const otherSheets = getSheets('other').sort(sortByArtist);
       const val = value.toLocaleLowerCase();
 
       filterRows(val, gameSheets, 'game');
+      filterRows(val, dpptSheets, 'dppt');
       filterRows(val, japaneseSheets, 'japanese');
       filterRows(val, vocaloidSheets, 'vocaloid');
       filterRows(val, otherSheets, 'other');

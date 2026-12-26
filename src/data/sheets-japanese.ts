@@ -954,4 +954,21 @@ export const japaneseSheets: Sheet[] = [
     tags: ['J-Pop', 'Anime', 'K-ON!'],
     category: 'japanese',
   },
+  {
+    id: 'jp-0050',
+    title: 'Kaikai Kitan',
+    titleOther: '廻廻奇譚',
+    artist: 'Eve',
+    artistOther: '',
+    arrangements: [
+      {
+        id: 'Bass',
+        dateModified: '2026-12-25',
+        pdfUrl:
+          'https://assets.woodencube.cc/Eve%20-%20%E5%BB%BB%E5%BB%BB%E5%A5%87%E8%AD%9A-5-str._Electric_Bass.pdf',
+      },
+    ],
+    tags: ['J-Pop', 'Anime', 'Jujutsu Kaisen'],
+    category: 'japanese',
+  },
 ];

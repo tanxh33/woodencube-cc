@@ -127,6 +127,12 @@ export const gameSheets: Sheet[] = [
     artistOther: '',
     arrangements: [
       {
+        id: 'Full',
+        dateModified: '2026-12-19',
+        pdfUrl: 'https://assets.woodencube.cc/MapleStory%20-%20Go%20Shanghai.pdf',
+        isLatest: true,
+      },
+      {
         id: 'Bass',
         dateModified: '2026-12-19',
         pdfUrl: 'https://assets.woodencube.cc/MapleStory%20-%20Go%20Shanghai-Electric_Bass.pdf',

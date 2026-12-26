@@ -36,6 +36,7 @@ export const vocaloidSheets: Sheet[] = [
         dateModified: '2026-09-12',
         pdfUrl:
           'https://assets.woodencube.cc/doriko%20-%20Romeo%20and%20Cinderella-5-str._Electric_Bass.pdf',
+        isLatest: true,
       },
     ],
     tags: ['Vocaloid'],

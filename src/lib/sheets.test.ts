@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { dpptSheets } from '../data/sheets-dppt';
 import { gameSheets } from '../data/sheets-game';
 import { japaneseSheets } from '../data/sheets-japanese';
 import { otherSheets } from '../data/sheets-others';
@@ -8,6 +9,10 @@ import { getSheets } from './sheets';
 describe('getSheets', () => {
   it('returns game sheets for the game category', () => {
     expect(getSheets('game')).toBe(gameSheets);
+  });
+
+  it('returns Pokemon DPPt sheets for the dppt category', () => {
+    expect(getSheets('dppt')).toBe(dpptSheets);
   });
 
   it('returns Japanese sheets for the Japanese category', () => {
@@ -25,6 +30,7 @@ describe('getSheets', () => {
   it('returns all sheets by default', () => {
     expect(getSheets()).toEqual([
       ...gameSheets,
+      ...dpptSheets,
       ...japaneseSheets,
       ...vocaloidSheets,
       ...otherSheets,
