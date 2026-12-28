@@ -1,21 +1,41 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? Astro.url).href;
+const articleStructuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: 'MRT Singapore',
+  description:
+    "A custom map of Singapore's MRT network, including current lines and speculative future routes.",
+  url: canonicalUrl,
+  datePublished: '2020-01-30',
+  mainEntityOfPage: {
+    '@type': 'WebPage',
+    '@id': canonicalUrl,
+  },
+};
 ---
 
-<BaseLayout pageTitle="MRT Singapore">
+<BaseLayout
+  pageTitle="MRT Singapore"
+  description="A custom map of Singapore's MRT network, including current lines and speculative future routes."
+  socialType="article"
+  structuredData={articleStructuredData}
+>
   <article>
-    <p class="subheader mb-md">Initial post 2020-01-30</p>
-    <p>
-      This is a map I made to see the actual layouts of train tracks in
-      Singapore. It follows the path of the lines as accurately as I could tell
-      without actual location data. All map objects were manually created using
-      the Maps browser interface.
+    <p class="subheader mb-md">
+      Initial post <time datetime="2020-01-30">2020-01-30</time>
     </p>
     <p>
-      Since the original post, I also updated it with some speculations for
-      possible future lines to pretend being an amateur urban planner and
-      because it was quite fun to imagine what the future could be like. This
-      was after being inspired by{' '}
+      This is a map I made to see the actual layouts of train tracks in Singapore. It follows the
+      path of the lines as accurately as I could tell without actual location data. All map objects
+      were manually created using the Maps browser interface.
+    </p>
+    <p>
+      Since the original post, I also updated it with some speculations for possible future lines to
+      pretend being an amateur urban planner and because it was quite fun to imagine what the future
+      could be like. This was after being inspired by{' '}
       <a
         href="https://www.reddit.com/r/singapore/comments/shrl8t/i_was_bored_so_i_created_a_map_of_all_the_current/"
         target="_blank"

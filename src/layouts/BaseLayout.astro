@@ -6,6 +6,8 @@ import Navigation from '../components/Navigation.astro';
 import '../styles/colours.css';
 import '../styles/global.css';
 
+const defaultDescription = "wooden cube's website.";
+
 let pageTitle: string = 'wooden cube';
 if (Astro.props.pageTitle) {
   pageTitle =
@@ -14,6 +16,14 @@ if (Astro.props.pageTitle) {
       : Astro.props.pageTitle + ' | wooden cube';
 }
 const heading = Astro.props.pageTitle;
+const metaDescription = Astro.props.description ?? defaultDescription;
+const canonicalUrl =
+  Astro.props.canonicalUrl ?? new URL(Astro.url.pathname, Astro.site ?? Astro.url).href;
+const socialType = Astro.props.socialType ?? 'website';
+const robots = Astro.props.robots;
+const structuredDataJson = Astro.props.structuredData
+  ? JSON.stringify(Astro.props.structuredData).replace(/</g, '\\u003C')
+  : undefined;
 ---
 
 <style>
@@ -27,10 +37,23 @@ const heading = Astro.props.pageTitle;
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta
-      name="description"
-      content="Sheet music by woodencube. Mostly J-pop, anisong, and video game music, for keyboard and bass guitar."
-    />
+    <meta name="description" content={metaDescription} />
+    <link rel="canonical" href={canonicalUrl} />
+    {robots && <meta name="robots" content={robots} />}
+
+    <meta property="og:type" content={socialType} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={metaDescription} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:site_name" content="wooden cube" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={metaDescription} />
+
+    {structuredDataJson && (
+      <script type="application/ld+json" set:html={structuredDataJson}></script>
+    )}
+
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" href="/favicon.ico" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />

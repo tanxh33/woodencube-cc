@@ -20,6 +20,45 @@ const dpptSheets = getSheets('dppt').sort(sortByTitle);
 const japaneseSheets = getSheets('japanese').sort(sortByArtist);
 const vocaloidSheets = getSheets('vocaloid').sort(sortByArtist);
 const otherSheets = getSheets('other').sort(sortByArtist);
+
+let position = 0;
+const sheetMusicItems = getSheets().flatMap((sheet) =>
+  sheet.arrangements.map((arrangement) => {
+    const alternateNames = [sheet.titleOther, sheet.artistOther].filter(Boolean);
+
+    return {
+      '@type': 'ListItem',
+      position: ++position,
+      item: {
+        '@type': 'SheetMusic',
+        name: `${sheet.title} — ${arrangement.id}`,
+        ...(alternateNames.length > 0 ? { alternateName: alternateNames } : {}),
+        url: arrangement.pdfUrl,
+        creator: {
+          '@type': 'Person',
+          name: sheet.artist,
+        },
+        keywords: sheet.tags.join(', '),
+        dateModified: arrangement.dateModified,
+      },
+    };
+  }),
+);
+
+const sheetsStructuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: 'Sheets',
+  description:
+    'Sheet music for keyboard and bass guitar, including Japanese, Vocaloid, video game music, and more.',
+  url: new URL(Astro.url.pathname, Astro.site ?? Astro.url).href,
+  isAccessibleForFree: true,
+  mainEntity: {
+    '@type': 'ItemList',
+    numberOfItems: sheetMusicItems.length,
+    itemListElement: sheetMusicItems,
+  },
+};
 ---
 
 <style>
@@ -47,7 +86,11 @@ const otherSheets = getSheets('other').sort(sortByArtist);
   }
 </style>
 
-<BaseLayout pageTitle={pageTitle}>
+<BaseLayout
+  pageTitle={pageTitle}
+  description="Sheet music for keyboard and bass guitar, including Japanese, Vocaloid, video game music, and more."
+  structuredData={sheetsStructuredData}
+>
   <p class="mb-md">It's sheet music.</p>
 
   <ul class="mb-md">
@@ -68,10 +111,10 @@ const otherSheets = getSheets('other').sort(sortByArtist);
     </li>
   </ul>
 
-  <div class="search-container mb-md">
+  <search class="search-container mb-md">
     <label for="search">Search</label>
     <input id="search" type="text" autocomplete="off" />
-  </div>
+  </search>
 
   <h2 id="japanese-sheets" class="mb-sm">
     Japanese Sheets
