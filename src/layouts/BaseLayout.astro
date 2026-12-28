@@ -6,6 +6,8 @@ import Navigation from '../components/Navigation.astro';
 import '../styles/colours.css';
 import '../styles/global.css';
 
+const defaultDescription = "woodencube's website.";
+
 let pageTitle: string = 'wooden cube';
 if (Astro.props.pageTitle) {
   pageTitle =
@@ -14,6 +16,9 @@ if (Astro.props.pageTitle) {
       : Astro.props.pageTitle + ' | wooden cube';
 }
 const heading = Astro.props.pageTitle;
+const metaDescription = Astro.props.metaDescription ?? defaultDescription;
+const canonicalUrl =
+  Astro.props.canonicalUrl ?? new URL(Astro.url.pathname, Astro.site ?? Astro.url).href;
 ---
 
 <style>
@@ -27,10 +32,8 @@ const heading = Astro.props.pageTitle;
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta
-      name="description"
-      content="Sheet music by woodencube. Mostly J-pop, anisong, and video game music, for keyboard and bass guitar."
-    />
+    <meta name="description" content={metaDescription} />
+    <link rel="canonical" href={canonicalUrl} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" href="/favicon.ico" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
