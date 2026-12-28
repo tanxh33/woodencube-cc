@@ -2,6 +2,10 @@
 import type { Arrangement, Sheet } from '../types/sheets';
 
 const { class: className, id, caption, sheets, initialSortColumn } = Astro.props;
+
+const getLatestDateModified = (sheet: Sheet): string =>
+  sheet.arrangements.find((arrangement) => arrangement.isLatest)?.dateModified ||
+  sheet.arrangements[0].dateModified;
 ---
 
 <style>
@@ -318,14 +322,8 @@ const { class: className, id, caption, sheets, initialSortColumn } = Astro.props
               ))}
             </ul>
           </td>
-          <td
-            data-value={
-              sheet.arrangements.find((arr) => arr.isLatest)?.dateModified ||
-              sheet.arrangements[0].dateModified
-            }
-          >
-            {sheet.arrangements.find((arr) => arr.isLatest)?.dateModified ||
-              sheet.arrangements[0].dateModified}
+          <td data-value={getLatestDateModified(sheet)}>
+            <time datetime={getLatestDateModified(sheet)}>{getLatestDateModified(sheet)}</time>
           </td>
           <td data-value={sheet.tags.sort().join(', ')}>{sheet.tags.join(', ')}</td>
         </tr>

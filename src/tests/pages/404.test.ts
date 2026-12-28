@@ -8,5 +8,6 @@ describe('404 page', () => {
     const html = await container.renderToString(NotFoundPage);
 
     expect(html).toContain('404: Page not found');
+    expect(html).toContain('<meta name="robots" content="noindex, nofollow">');
   });
 });

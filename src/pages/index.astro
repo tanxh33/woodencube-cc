@@ -1,13 +1,4 @@
 ---
-// TODO: Different SheetTable for each categories
-// TODO: Mobile sort
-// TODO: Colour theme switcher
-// TODO: More icons
-// TODO: Headings with anchor link
-// TODO: Jump to top
-// TODO: Explore <details><summary> for tables
-// TODO: Feedback link
-
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { getSheets } from '../lib/sheets';
 import type { Sheet } from '../types/sheets';
@@ -54,6 +45,15 @@ const allPosts = [
     preview: 'My MRT map',
   },
 ];
+
+const websiteStructuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: 'wooden cube',
+  url: new URL('/', Astro.site ?? Astro.url).href,
+  description:
+    'Sheet music for keyboard and bass guitar, including Japanese, Vocaloid, video game music, and more.',
+};
 ---
 
 <style>
@@ -100,7 +100,11 @@ const allPosts = [
   }
 </style>
 
-<BaseLayout pageTitle="wooden cube">
+<BaseLayout
+  pageTitle="wooden cube"
+  description="Sheet music for keyboard and bass guitar, including Japanese, Vocaloid, video game music, and more."
+  structuredData={websiteStructuredData}
+>
   <div class="grid">
     <section>
       <h2 class="mb-md">
@@ -132,7 +136,9 @@ const allPosts = [
               )}
             </span>
             <span>{arrangement.arrangementId}</span>
-            <span style="color: #444">{arrangement.dateModified}</span>
+            <span style="color: #444">
+              <time datetime={arrangement.dateModified}>{arrangement.dateModified}</time>
+            </span>
             <span style="color: #444; font-size: 0.8em;">
               <strong>Tags:</strong> {arrangement.tags}
             </span>
@@ -145,7 +151,7 @@ const allPosts = [
       <h2 class="h2-md">Posts</h2>
       {allPosts.map((post: any) => (
         <div class="post-item">
-          <a href={post.url}>{post.title}</a> - {post.date}
+          <a href={post.url}>{post.title}</a> - <time datetime={post.date}>{post.date}</time>
           <p>{post.preview}</p>
         </div>
       ))}

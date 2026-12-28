@@ -9,5 +9,7 @@ describe('Post pages', () => {
 
     expect(html).toContain('MRT Singapore');
     expect(html).toContain('References');
+    expect(html).toContain('"@type":"Article"');
+    expect(html).toContain('"datePublished":"2020-01-30"');
   });
 });

@@ -36,5 +36,8 @@ describe('SheetTable', () => {
     expect(html).toContain('テスト');
     expect(html).toContain('Test Artist');
     expect(html).toContain('href="https://example.com/test.pdf"');
+    expect(html).toMatch(
+      /<time datetime="2026-01-01"[^>]*>2026-01-01<\/time>/,
+    );
   });
 });
