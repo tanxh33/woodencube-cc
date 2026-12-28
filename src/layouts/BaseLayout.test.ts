@@ -17,7 +17,7 @@ describe('BaseLayout', () => {
     const container = await AstroContainer.create();
     const html = await container.renderToString(BaseLayout, {
       props: {
-        metaDescription: 'A test page description.',
+        description: 'A test page description.',
         canonicalUrl: 'https://www.woodencube.cc/test',
       },
     });
@@ -26,13 +26,49 @@ describe('BaseLayout', () => {
     expect(html).toContain('<link rel="canonical" href="https://www.woodencube.cc/test">');
   });
 
+  it('renders image-free Open Graph and Twitter metadata', async () => {
+    const container = await AstroContainer.create();
+    const html = await container.renderToString(BaseLayout, {
+      props: {
+        pageTitle: 'Test Page',
+        description: 'A test page description.',
+        canonicalUrl: 'https://www.woodencube.cc/test',
+        socialType: 'article',
+      },
+    });
+
+    expect(html).toContain('<meta property="og:type" content="article">');
+    expect(html).toContain('<meta property="og:title" content="Test Page | wooden cube">');
+    expect(html).toContain(
+      '<meta property="og:description" content="A test page description.">',
+    );
+    expect(html).toContain('<meta property="og:url" content="https://www.woodencube.cc/test">');
+    expect(html).toContain('<meta property="og:site_name" content="wooden cube">');
+    expect(html).toContain('<meta name="twitter:card" content="summary">');
+    expect(html).toContain('<meta name="twitter:title" content="Test Page | wooden cube">');
+    expect(html).toContain(
+      '<meta name="twitter:description" content="A test page description.">',
+    );
+    expect(html).not.toContain('og:image');
+    expect(html).not.toContain('twitter:image');
+  });
+
+  it('renders a robots directive when provided', async () => {
+    const container = await AstroContainer.create();
+    const html = await container.renderToString(BaseLayout, {
+      props: { robots: 'noindex, nofollow' },
+    });
+
+    expect(html).toContain('<meta name="robots" content="noindex, nofollow">');
+  });
+
   it('uses the base title and omits the heading when no title is provided', async () => {
     const container = await AstroContainer.create();
     const html = await container.renderToString(BaseLayout);
 
     expect(html).toContain('<title>wooden cube</title>');
     expect(html).not.toContain('<h1');
-    expect(html).toContain(`<meta name="description" content="woodencube's website.`);
+    expect(html).toContain(`<meta name="description" content="wooden cube's website.`);
     expect(html).toContain('<link rel="canonical" href="https://example.com/">');
   });
 });
