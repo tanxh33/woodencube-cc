@@ -8,6 +8,7 @@ describe('Sheets page', () => {
     const html = await container.renderToString(SheetsPage);
 
     expect(html).toContain("It's sheet music.");
+    expect(html).toMatch(/<search[^>]*class="search-container mb-md"/);
     expect(html).toContain('id="search"');
     expect(html).toContain('Video Game');
     expect(html).toContain('Japanese');
