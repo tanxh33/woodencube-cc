@@ -9,6 +9,8 @@ describe('Sheets page', () => {
 
     expect(html).toContain("It's sheet music.");
     expect(html).toMatch(/<search[^>]*class="search-container mb-md"/);
+    expect(html).toMatch(/<details[^>]*id="japanese-sheets"[^>]*open/);
+    expect(html).toMatch(/<summary[^>]*><h2[^>]*>Japanese Sheets<\/h2><\/summary>/);
     expect(html).toContain('id="search"');
     expect(html).toContain('Video Game');
     expect(html).toContain('Japanese');

@@ -116,47 +116,50 @@ const sheetsStructuredData = {
     <input id="search" type="text" autocomplete="off" />
   </search>
 
-  <h2 id="japanese-sheets" class="mb-sm">
-    Japanese Sheets
-  </h2>
-  <SheetTable
-    id="japanese"
-    caption="Japanese Sheets"
-    sheets={japaneseSheets}
-    initialSortColumn="artist"
-    class="mb-lg"
-  />
+  <details id="japanese-sheets" open class="mb-lg">
+    <summary>
+      <h2 class="mb-sm">Japanese Sheets</h2>
+    </summary>
+    <SheetTable
+      id="japanese"
+      caption="Japanese Sheets"
+      sheets={japaneseSheets}
+      initialSortColumn="artist"
+    />
+  </details>
 
-  <h2 id="vocaloid-sheets" class="mb-sm">
-    Vocaloid Sheets
-  </h2>
-  <SheetTable
-    id="vocaloid"
-    caption="Vocaloid Sheets"
-    sheets={vocaloidSheets}
-    initialSortColumn="artist"
-    class="mb-lg"
-  />
+  <details id="vocaloid-sheets" open class="mb-lg">
+    <summary>
+      <h2 class="mb-sm">Vocaloid Sheets</h2>
+    </summary>
+    <SheetTable
+      id="vocaloid"
+      caption="Vocaloid Sheets"
+      sheets={vocaloidSheets}
+      initialSortColumn="artist"
+    />
+  </details>
 
-  <h2 id="game-sheets" class="mb-sm">
-    Video Game Sheets
-  </h2>
-  <SheetTable id="game" caption="Video Game Sheets" sheets={gameSheets} class="mb-lg" />
+  <details id="game-sheets" open class="mb-lg">
+    <summary>
+      <h2 class="mb-sm">Video Game Sheets</h2>
+    </summary>
+    <SheetTable id="game" caption="Video Game Sheets" sheets={gameSheets} />
+  </details>
 
-  <h2 id="pokemon-dppt-sheets" class="mb-sm">
-    Pokémon Diamond & Pearl Sheets
-  </h2>
-  <SheetTable
-    id="dppt"
-    caption="Pokémon Diamond & Pearl Sheets"
-    sheets={dpptSheets}
-    class="mb-lg"
-  />
+  <details id="pokemon-dppt-sheets" open class="mb-lg">
+    <summary>
+      <h2 class="mb-sm">Pokémon Diamond & Pearl Sheets</h2>
+    </summary>
+    <SheetTable id="dppt" caption="Pokémon Diamond & Pearl Sheets" sheets={dpptSheets} />
+  </details>
 
-  <h2 id="other-sheets" class="mb-sm">
-    Other Sheets
-  </h2>
-  <SheetTable id="other" caption="Other Sheets" sheets={otherSheets} initialSortColumn="artist" />
+  <details id="other-sheets" open class="mb-lg">
+    <summary>
+      <h2 class="mb-sm">Other Sheets</h2>
+    </summary>
+    <SheetTable id="other" caption="Other Sheets" sheets={otherSheets} initialSortColumn="artist" />
+  </details>
 
   <script define:vars={{ gameSheets, dpptSheets, japaneseSheets, vocaloidSheets, otherSheets }}>
     const searchInput = document.getElementById('search');
