@@ -11,5 +11,8 @@ describe('Home page', () => {
     expect(html).toContain('Latest');
     expect(html).toContain('Posts');
     expect(html).toContain('"@type":"WebSite"');
+    expect(html).toMatch(
+      /<time datetime="2020-01-30"[^>]*>2020-01-30<\/time>/,
+    );
   });
 });

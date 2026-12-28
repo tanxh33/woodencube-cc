@@ -136,7 +136,9 @@ const websiteStructuredData = {
               )}
             </span>
             <span>{arrangement.arrangementId}</span>
-            <span style="color: #444">{arrangement.dateModified}</span>
+            <span style="color: #444">
+              <time datetime={arrangement.dateModified}>{arrangement.dateModified}</time>
+            </span>
             <span style="color: #444; font-size: 0.8em;">
               <strong>Tags:</strong> {arrangement.tags}
             </span>
@@ -149,7 +151,8 @@ const websiteStructuredData = {
       <h2 class="h2-md">Posts</h2>
       {allPosts.map((post: any) => (
         <div class="post-item">
-          <a href={post.url}>{post.title}</a> - {post.date}
+          <a href={post.url}>{post.title}</a> -{' '}
+          <time datetime={post.date}>{post.date}</time>
           <p>{post.preview}</p>
         </div>
       ))}
