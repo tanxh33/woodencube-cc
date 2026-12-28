@@ -10,5 +10,6 @@ describe('Home page', () => {
     expect(html).toContain('Sheet Music');
     expect(html).toContain('Latest');
     expect(html).toContain('Posts');
+    expect(html).toContain('"@type":"WebSite"');
   });
 });

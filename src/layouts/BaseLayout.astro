@@ -21,6 +21,9 @@ const canonicalUrl =
   Astro.props.canonicalUrl ?? new URL(Astro.url.pathname, Astro.site ?? Astro.url).href;
 const socialType = Astro.props.socialType ?? 'website';
 const robots = Astro.props.robots;
+const structuredDataJson = Astro.props.structuredData
+  ? JSON.stringify(Astro.props.structuredData).replace(/</g, '\\u003C')
+  : undefined;
 ---
 
 <style>
@@ -46,6 +49,10 @@ const robots = Astro.props.robots;
     <meta name="twitter:card" content="summary" />
     <meta name="twitter:title" content={pageTitle} />
     <meta name="twitter:description" content={metaDescription} />
+
+    {structuredDataJson && (
+      <script type="application/ld+json" set:html={structuredDataJson}></script>
+    )}
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" href="/favicon.ico" />

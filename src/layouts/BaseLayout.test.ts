@@ -62,6 +62,39 @@ describe('BaseLayout', () => {
     expect(html).toContain('<meta name="robots" content="noindex, nofollow">');
   });
 
+  it('renders structured data as JSON-LD', async () => {
+    const container = await AstroContainer.create();
+    const html = await container.renderToString(BaseLayout, {
+      props: {
+        structuredData: {
+          '@context': 'https://schema.org',
+          '@type': 'WebSite',
+          name: 'wooden cube',
+        },
+      },
+    });
+
+    expect(html).toContain(
+      '<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"wooden cube"}</script>',
+    );
+  });
+
+  it('escapes closing script tags in structured data', async () => {
+    const container = await AstroContainer.create();
+    const html = await container.renderToString(BaseLayout, {
+      props: {
+        structuredData: {
+          '@context': 'https://schema.org',
+          '@type': 'WebSite',
+          name: '</script><script>alert(1)</script>',
+        },
+      },
+    });
+
+    expect(html).toContain('\\u003C/script>');
+    expect(html).not.toContain('</script><script>alert(1)</script>');
+  });
+
   it('uses the base title and omits the heading when no title is provided', async () => {
     const container = await AstroContainer.create();
     const html = await container.renderToString(BaseLayout);

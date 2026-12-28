@@ -11,5 +11,12 @@ describe('Sheets page', () => {
     expect(html).toContain('id="search"');
     expect(html).toContain('Video Game');
     expect(html).toContain('Japanese');
+    expect(html).toContain('"@type":"CollectionPage"');
+    expect(html).toContain('"@type":"ItemList"');
+    expect(html).toContain('"@type":"SheetMusic"');
+    expect(html).toContain('"numberOfItems":121');
+    expect(html).toContain('"isAccessibleForFree":true');
+    expect(html).toContain('"alternateName":["逆光","アド"]');
+    expect(html).toContain('"keywords":"J-Pop, Rock, Anime, One Piece"');
   });
 });

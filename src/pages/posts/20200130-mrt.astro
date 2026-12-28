@@ -1,11 +1,27 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? Astro.url).href;
+const articleStructuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: 'MRT Singapore',
+  description:
+    "A custom map of Singapore's MRT network, including current lines and speculative future routes.",
+  url: canonicalUrl,
+  datePublished: '2020-01-30',
+  mainEntityOfPage: {
+    '@type': 'WebPage',
+    '@id': canonicalUrl,
+  },
+};
 ---
 
 <BaseLayout
   pageTitle="MRT Singapore"
   description="A custom map of Singapore's MRT network, including current lines and speculative future routes."
   socialType="article"
+  structuredData={articleStructuredData}
 >
   <article>
     <p class="subheader mb-md">Initial post 2020-01-30</p>

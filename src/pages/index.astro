@@ -51,6 +51,15 @@ const allPosts = [
     preview: 'My MRT map',
   },
 ];
+
+const websiteStructuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: 'wooden cube',
+  url: new URL('/', Astro.site ?? Astro.url).href,
+  description:
+    'Sheet music for keyboard and bass guitar, including Japanese, Vocaloid, video game music, and more.',
+};
 ---
 
 <style>
@@ -100,6 +109,7 @@ const allPosts = [
 <BaseLayout
   pageTitle="wooden cube"
   description="Sheet music for keyboard and bass guitar, including Japanese, Vocaloid, video game music, and more."
+  structuredData={websiteStructuredData}
 >
   <div class="grid">
     <section>
